@@ -36,5 +36,5 @@ By combining the Event-Driven pattern with the Microservices pattern, you can cr
 1. **Complexity**: Managing an event-driven system with multiple microservices can be complex, specially in terms of monitoring and debugging.
 2. **Consistency**: Event-driven systems often rely on eventual consistency rather than immediate consistency, which can complicate the logic for certain business operations.
 3. **Latency**: Asynchronous communication can introduce latency in processing events, which may not be suitable for real-time applications.
-4. ** Operational Overhead**: Running and maintaining an event broker adds operational overhead and requires additional infrastructure.
+4. **Operational Overhead**: Running and maintaining an event broker adds operational overhead and requires additional infrastructure.
 
