@@ -1,0 +1,1 @@
+Is it possible to implement different patterns in the same application?
