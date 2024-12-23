@@ -9,8 +9,11 @@
 * It provides a vast amount of tools, giving design teams great flexibility to design UIs.
 * It provides functionality helping teams to work on a single file, together.
 
-### CONS
+#### CONS
 * Limited amount of files to work on on free version.
+
+### Conclusion
+(Mauro) It's kind of the only proposal we have.
 
 ## Testing
 ### Postman
@@ -31,8 +34,13 @@ It allows for prototype, documentation and testing for all team APIs in one plac
 
 ### xUnit
 
+### Conclusion
+
 ## Object Relational Mapping (ORM)
 ### Entity Framework Core
+(Entity Framework Core)[https://learn.microsoft.com/es-es/ef/core/] is an Object Relational Mapping tool, allowing .NET developers to work on a database using .NET objects.
+
+### Conclusion
 
 ## Frontend
 ### Angular Material
@@ -53,8 +61,7 @@ It's built on Angular and bootstrap.
 * Built on Angular
 * Accesible elements. They already have their aria attributes
 
-#### CONS
-
+### Conclusion
 
 ## Charts
 ### Chart js
@@ -108,9 +115,8 @@ It's built on Angular and bootstrap.
 * Doesn't allow a way to implement maps
 * npm's package is heavy (4.9 MB)
 
-
 ### Conclusion
-In conclusion, I think we should use NGX Charts, primarily because it has native integration within Angular. However, I don't have experience using Angular or NGX Charts, so we should consult with the front-end trainer to know what other details we should take into account. However Chart JS is a good tool too, we should keep it as a second option.
+(David) In conclusion, I think we should use NGX Charts, primarily because it has native integration within Angular. However, I don't have experience using Angular or NGX Charts, so we should consult with the front-end trainer to know what other details we should take into account. However Chart JS is a good tool too, we should keep it as a second option.
 
 ## Frontend
 ### Angular 19
@@ -124,6 +130,8 @@ In conclusion, I think we should use NGX Charts, primarily because it has native
 
 #### CONS
 * Lack of experience
+
+### Conclusion
 
 ## Backend
 ### ASP.NET
@@ -146,13 +154,19 @@ In conclusion, I think we should use NGX Charts, primarily because it has native
 * It contains technologies like Razor Pages, allowing for developers to insert C# code alongside javascript
 * Different ASP.NET Core version can coexist on the same server
 
+### Conclusion
+
 ## Data analysis
 ### .....
 > .....
 
+#### Conclusion
+
 ## Documentation
 ### Swagger
 (Swagger)[https://swagger.io/] 
+
+### Conclusion
 
 ## Container
 ### Docker
@@ -166,3 +180,11 @@ Docker packages software into standardized units called containers that have eve
 
 #### CONS
 * Lack of experience
+
+#### Docker images
+1. 
+2. 
+3. 
+
+### Conclusion
+(Mauro) Docker is the only proposal, has good integration with ASP.NET frameworks and everyone on the team has the same knowledge and experience with it.
