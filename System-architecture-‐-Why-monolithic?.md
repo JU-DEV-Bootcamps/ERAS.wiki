@@ -46,17 +46,44 @@ Some questions to consider selecting the architecture:
 # How to scale Monolithic architecture
 Designing a monolithic architecture with future scalability in mind requires adopting patterns and principles that allow for modularity, maintainability, and a smooth transition to distributed systems if needed. Below are the key solutions for implementing a monolith architecture while considering future migration to microservices or event-driven architectures.
 
-* Modular Monolith: A modular monolith is a monolithic application divided into independent, well-defined modules that interact with each other through clear interfaces. Its key principles are: High Cohesion (Group related functionalities within a single module), Low Coupling (Minimize dependencies between modules). It facilitates extraction of individual modules into microservices in the future.
-* Layered Monolith: A layered monolith organizes the application into layers, each with a distinct responsibility, such as presentation, business logic, and data access. Its key principles are: Strict separation of concerns across layers and each layer interacts only with the layer directly below or above it.
-* Domain-Oriented Monolith: This approach uses principles from Domain-Driven Design (DDD) to organize the monolith into bounded contexts, each representing a distinct domain of the business. Its key principles are: Define clear boundaries for each domain, use domain models to encapsulate business rules and ensure that bounded contexts interact through well-defined APIs or domain events.
+* **Modular Monolith**: A modular monolith is a monolithic application divided into independent, well-defined modules that interact with each other through clear interfaces. Its key principles are: High Cohesion (Group related functionalities within a single module), Low Coupling (Minimize dependencies between modules). It facilitates extraction of individual modules into microservices in the future.
+* **Layered Monolith**: A layered monolith organizes the application into layers, each with a distinct responsibility, such as presentation, business logic, and data access. Its key principles are: Strict separation of concerns across layers and each layer interacts only with the layer directly below or above it.
+* **Domain-Oriented Monolith**: This approach uses principles from Domain-Driven Design (DDD) to organize the monolith into bounded contexts, each representing a distinct domain of the business. Its key principles are: Define clear boundaries for each domain, use domain models to encapsulate business rules and ensure that bounded contexts interact through well-defined APIs or domain events.
 
 ## Common architecture styles used
 When designing a monolithic system that is modular and scalable, architecture styles play a critical role in defining the internal structure. These styles provide guidelines for organizing the codebase and dependencies, ensuring the system is maintainable and adaptable for future growth.
 
-* Hexagonal Architecture (Ports and Adapters)
-* Onion Architecture
-* Clean Architecture
-* Layered Architecture
+### Hexagonal Architecture (Ports and Adapters)
+Pattern: Modular Monoliths or Domain-Oriented Monoliths. 
+Hexagonal Architecture organizes the application into a core logic surrounded by interfaces for communication with the outside world. These interfaces are categorized as "ports" (input/output operations) and "adapters" (implementations of these ports).
+
+Its key principles are:
+* The core domain logic is independent of external frameworks, databases, or user interfaces.
+* Ports define the input and output boundaries, while adapters implement these boundaries (e.g., database connectors, API interfaces).
+And its benefits are:
+* Facilitates replacement or addition of adapters (e.g., switching databases).
+* Modular design makes it easier to extract parts of the monolith into microservices.
+
+![Hexagonal Architecture](https://miro.medium.com/v2/resize:fit:1170/1*aD3zDFzcF5Y2_27dvU213Q.png)
+
+### Onion Architecture
+Pattern: Domain-Oriented Monoliths. Onion Architecture organizes the system in concentric layers, with the domain model at the core. Each layer depends on the one closer to the core but is unaware of outer layers. 
+
+Its key principles are:
+* The innermost layer contains domain entities and business logic.
+* Outer layers include application services, infrastructure, and UI, interacting with the core through interfaces.
+
+![Onion Architecture](https://dz2cdn1.dzone.com/storage/temp/4436217-kolka.png)
+
+### Clean Architecture
+Pattern: Modular Monoliths and Layered Monoliths. Clean Architecture emphasizes separating use cases, domain logic, and external systems through well-defined layers. It extends the principles of Onion Architecture by focusing on the independence of each layer.
+
+Its key principles are:
+* Entities (business models) form the innermost layer, followed by use cases (application-specific rules).
+* External systems (e.g., UI, database) form the outermost layer, interacting with inner layers through interfaces.
+* Dependency rules ensure nothing in an inner layer depends on something in an outer layer.
+
+![Clean Architecture](https://cdn-media-1.freecodecamp.org/images/YsN6twE3-4Q4OYpgxoModmx29I8zthQ3f0OR)
 
 # Resources
 [Article: Monolithic Architecture](https://www.ibm.com/think/topics/monolithic-architecture)
