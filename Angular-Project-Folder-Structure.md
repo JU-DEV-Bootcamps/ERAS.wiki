@@ -78,7 +78,7 @@ Choosing the right folder structure in Angular depends on various factors includ
 | **Colocation Strategy** | - Keeps related files together, reducing cognitive load<br>- Simplifies refactoring since all relevant files are in one place<br>- Enhances modularity of components<br>- Makes it easier to understand component functionality at a glance | - Can lead to deep nesting if not managed properly<br>- May clutter directories if many files are colocated<br>- Less clear separation between different types of files (e.g., services vs. components) |
 
 
-# Angular folder structure - Practical example
+# Angular folder structure - Proposal
 The given Angular project structure is designed to promote scalability, maintainability, and separation of concerns, ensuring a clean and organized codebase as the application grows.
 ```plaintext
 src/
