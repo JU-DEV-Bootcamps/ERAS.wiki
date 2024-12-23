@@ -43,10 +43,28 @@ Some questions to consider selecting the architecture:
 * How Rapidly Will the Application Evolve?
 * What Is the Skill Level of Your Development Team?
 
+# How to scale Monolithic architecture
+Designing a monolithic architecture with future scalability in mind requires adopting patterns and principles that allow for modularity, maintainability, and a smooth transition to distributed systems if needed. Below are the key solutions for implementing a monolith architecture while considering future migration to microservices or event-driven architectures.
 
-## Resources
+* Modular Monolith: A modular monolith is a monolithic application divided into independent, well-defined modules that interact with each other through clear interfaces. Its key principles are: High Cohesion (Group related functionalities within a single module), Low Coupling (Minimize dependencies between modules). It facilitates extraction of individual modules into microservices in the future.
+* Layered Monolith: A layered monolith organizes the application into layers, each with a distinct responsibility, such as presentation, business logic, and data access. Its key principles are: Strict separation of concerns across layers and each layer interacts only with the layer directly below or above it.
+* Domain-Oriented Monolith: This approach uses principles from Domain-Driven Design (DDD) to organize the monolith into bounded contexts, each representing a distinct domain of the business. Its key principles are: Define clear boundaries for each domain, use domain models to encapsulate business rules and ensure that bounded contexts interact through well-defined APIs or domain events.
+
+## Common architecture styles used
+When designing a monolithic system that is modular and scalable, architecture styles play a critical role in defining the internal structure. These styles provide guidelines for organizing the codebase and dependencies, ensuring the system is maintainable and adaptable for future growth.
+
+* Hexagonal Architecture (Ports and Adapters)
+* Onion Architecture
+* Clean Architecture
+* Layered Architecture
+
+# Resources
 [Article: Monolithic Architecture](https://www.ibm.com/think/topics/monolithic-architecture)
 
 [Video: Choosing the correct architecture](https://youtu.be/a8YpqVbtf6A?si=S_wfDPA5cxhGLi8B)
 
 [Article: Architecture Key Considerations](https://www.codesee.io/learning-center/application-architecture#key-considerations)
+
+[Video: Monolith to Microservices](https://youtu.be/Ef_bf8sHj7E?si=Qef7ltXBzj6qCVAJ)
+
+[Docs: Common Architectures with ASP.NET](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures#clean-architecture)
