@@ -127,14 +127,24 @@ In conclusion, I think we should use NGX Charts, primarily because it has native
 
 ## Backend
 ### ASP.NET
+(ASP.NET)[https://dotnet.microsoft.com/es-es/apps/aspnet]
 
 #### PROS
-* Currently doing a bootcamp were all team members are learning it.
-* Support from trainer when in trouble
-* Usage of Typescript, meaning help from type checking
+* Thought to develop monolithic web applications
 
 #### CONS
-* Lack of experience
+* Runs only on Windows
+* Propietary software
+
+### ASP.NET Core
+(ASP.NET Core)[https://dotnet.microsoft.com/es-es/learn/aspnet/what-is-aspnet-core] is a modern web development framework, running on Linux, Windows, macOS and Docker.
+
+#### PROS
+* Multi-platform
+* Open Source
+* Runs on Docker
+* It contains technologies like Razor Pages, allowing for developers to insert C# code alongside javascript
+* Different ASP.NET Core version can coexist on the same server
 
 ## Data analysis
 ### .....
