@@ -1,0 +1,56 @@
+# Hexagonal Architectuer
+Hexagonal architecture, also known as Ports and Adapters, is a software design pattern that promtes separation of concerns and ensures your application is easily testable, maintainable, and adaptable to differet interfaces and technologies.
+
+## Key Concepts of Hexagonal Architecture
+1. **Core Domain** (Business Logic):
+ - The application's central part, containing business rules and domain logic.
+ - Independent of any external systems or frameworks.
+2. **Ports**:
+ - Define interfaces that drive or are driven by the core domain.
+ - Act as entry points (input) or exit points (output) for the application.
+3. **Adapters**:
+ - Implement the ports and interact wih external systems, such as databases, APIs, or user interfaces.
+4. **Decoupling**:
+ - External dependencies are separated from business logic, ensuring flexibility and reducing tight coupling.
+
+## When to use Hexagonal Architecture
+Hexagonal Architecture is ideal when:
+- Your application interacts with multiple external systems or interfaces.
+- You want to make the application adaptable to future changes.
+- Testability is a priority, as the design enables unit testing without dependencies.
+- You aim to reduce the risk of technology lock-in.
+
+## Pros and Cons
+### Pros
+- Testability: Business logic can be tested independently of external systems.
+- Maintainability: Clear seperation of concerns simplifies updates and debuggin.
+- Flexibility: Easy to add or swap technologies, such as replacing a database or a user interface.
+- Scalability: Adapters can scale independently without affecting the core.
+### Cons
+- Complexity: Adds an extra layer of abstraction, which might be unnecessary for simple applications.
+- Steep Learning curve: Requires understanding of design principles, ports, and adapters.
+- Overhead: May introduce additional development effort in projects with limited scope.
+
+## Example Hexagonal Architecture in C# .NET
+
+```
+MyHexagonalApp/
+|-- Core/
+|   |-- Entities/
+|   |   |-- Customer.cs
+|   |-- Interfaces/
+|       |-- IRepository.cs
+|       |-- INotificationService.cs
+|   |-- Services/
+|       |-- CustomerService.cs
+|
+|-- Infrastructure/
+|   |-- Data/
+|       |-- Repository.cs
+|   |-- Notifications/
+|       |-- EmailNotificationService.cs
+|
+|-- API/
+|   |-- Controllers/
+|       |-- CustomerController.cs
+```
