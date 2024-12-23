@@ -28,13 +28,13 @@ src/
         main-template.component.ts
     pages/
       home/
-        home.component.ts
+        home.component.ts```
 
 This structure enhances collaboration between design and development teams by using a common vocabulary and facilitates easier navigation through the codebase as it scales[2](https://dev.to/krisguzman_dev/a-better-way-to-structure-react-projects-96a)[3](https://stackoverflow.com/questions/52933476/angular-project-structure-best-practice).
 Feature-Based Structure
 Another popular approach is the Feature-Based Structure, where files are organized based on application features rather than types. This can be particularly useful for larger applications:
 Example Folder Structure
-text
+```plaintext
 src/
   app/
     features/
