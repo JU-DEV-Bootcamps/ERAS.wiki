@@ -188,3 +188,19 @@ Docker packages software into standardized units called containers that have eve
 
 ### Conclusion
 (Mauro) Docker is the only proposal, has good integration with ASP.NET frameworks and everyone on the team has the same knowledge and experience with it.
+
+## CI/CD
+### GitLab
+(GitLab)[https://about.gitlab.com/]
+
+#### PROS
+* Free tier with limitations (5 users per top-level group and 400 compute minutes per month)
+
+### Github Actions
+(GitHub Actions)[https://github.com/features/actions]
+
+#### PROS
+* Free tier with limitations (500MB and 2000CI/CD minutes)
+* Larger community
+
+### Conclusion
