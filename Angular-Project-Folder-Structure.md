@@ -7,7 +7,7 @@ Molecules: Combinations of atoms that form functional UI components, like a sear
 Organisms: More complex components composed of groups of molecules and/or atoms, such as a header that includes a logo, navigation links, and a search form.
 Templates: Page-level components that define the layout but not the content, showcasing how organisms fit together.
 Pages: Specific instances of templates filled with real content.
-Example Folder Structure
+## Example Folder Structure
 ```plaintext
 src/
   components/
@@ -30,10 +30,11 @@ src/
       home/
         home.component.ts
 ```
+# Feature-Based Structure
 This structure enhances collaboration between design and development teams by using a common vocabulary and facilitates easier navigation through the codebase as it scales[2](https://dev.to/krisguzman_dev/a-better-way-to-structure-react-projects-96a)[3](https://stackoverflow.com/questions/52933476/angular-project-structure-best-practice).
 Feature-Based Structure
 Another popular approach is the Feature-Based Structure, where files are organized based on application features rather than types. This can be particularly useful for larger applications:
-Example Folder Structure
+## Example Folder Structure
 ```plaintext
 src/
   app/
@@ -52,10 +53,11 @@ src/
       components/
       services/
 ```
+# Colocation Strategy
 This method allows for better encapsulation of features, making it easier to manage dependencies and maintain the codebase[1](https://www.devbyseb.com/article/best-practices-for-angular-app-development-folder-structure-naming-lazy-loading-and-more)[4](https://angular.dev/style-guide/).
 Colocation Strategy
 The Colocation Strategy involves placing related files together within the same directory. For instance, keeping components alongside their styles and tests can reduce the cognitive load when navigating the project:
-Example Folder Structure
+## Example Folder Structure
 ```plaintext
 src/
   app/
