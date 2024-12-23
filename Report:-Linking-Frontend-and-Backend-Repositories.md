@@ -2,7 +2,6 @@ This report outlines two approaches to linking frontend and backend repositories
 
 ## **Approach 1: Monorepo (Unified Repository)**
 
-### **Overview**
 In the Monorepo approach, the frontend and backend codebases are combined into a single repository, with separate directories for each component.
 
 ### **Implementation Steps**
@@ -44,7 +43,6 @@ In the Monorepo approach, the frontend and backend codebases are combined into a
 
 ## **Approach 2: Submodules (Linked Repositories)**
 
-### **Overview**
 In the Submodule approach, the frontend and backend repositories are kept separate but linked as submodules within a parent repository.
 
 ### **Implementation Steps**
