@@ -89,8 +89,8 @@ src/
 │   │   ├── utilities/       
 │   │   └── core.module.ts   
 │   │
-│   ├── modules/
-│   │   ├── module-one/     
+│   ├── features/
+│   │   ├── feature-one/     
 │   │   │   ├── components/  
 │   │   │   ├── services/    
 │   │   │   ├── pages/
@@ -118,7 +118,7 @@ src/
 
 ## Folder Explanation
 1. **`core/`**: Contains application-wide singleton services (e.g., `AuthService`, `ApiService`), models, and utilities. This folder is loaded once and remains in memory throughout the app's lifecycle.
-2. **`modules/`**: Contains feature-specific modules, each encapsulating its functionality (e.g., a `dashboard` module or `user-profile` module). These modules often include their own components, services, and routing configuration.
+2. **`features/`**: Contains feature-specific modules, each encapsulating its functionality (e.g., a `dashboard` module or `user-profile` module). These modules often include their own components, services, and routing configuration.
 3. **`shared/`**: Contains reusable components (e.g., buttons, headers), directives, and pipes that can be shared across multiple modules.
 4. **`environments/`**: Manages environment-specific configurations, like API URLs for development and production.
 5. **`styles/`**: Holds global styles applied across the entire application.
