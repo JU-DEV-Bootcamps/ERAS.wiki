@@ -1,4 +1,7 @@
-# Hexagonal Architectuer
+# Hexagonal Architecture
+
+![image](https://github.com/user-attachments/assets/01161d1c-5e55-40f3-83bb-3754a0ed3d7b)
+
 Hexagonal architecture, also known as Ports and Adapters, is a software design pattern that promtes separation of concerns and ensures your application is easily testable, maintainable, and adaptable to differet interfaces and technologies.
 
 ## Key Concepts of Hexagonal Architecture
