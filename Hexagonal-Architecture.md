@@ -51,3 +51,8 @@ MyHexagonalApp/
 |-- Adapters/
 |   |-- Controllers/
 ```
+
+## Resources
+- [NetMentor - Hexagonal Architecture](https://www.netmentor.es/entrada/arquitectura-hexagonal)
+- [ByteHide - Hexagonal Architecture](https://www.bytehide.com/blog/hexagonal-architectural-pattern-in-c-full-guide-2024#Introduction_to_Hexagonal_Architecture)
+
