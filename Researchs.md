@@ -2,33 +2,29 @@
 ## Design
 ### Figma
 [Figma](https://www.figma.com/) is a web-based design tool *helping design and development teams build great products, together*. It helps design teams to work in one single, shared design file, allowing for good communication and synchronization between team members.
+| **PROS**                                                                                   | **CONS**                                      |
+|-------------------------------------------------------------------------------------------|-----------------------------------------------|
+| It's a free web app.                                                                       | Limited amount of files to work on in free version. |
+| It's a tool known by all team members, since we're currently doing a bootcamp, learning how to use this tool. |                                               |
+| It provides a vast amount of tools, giving design teams great flexibility to design UIs.   |                                               |
+| It provides functionality helping teams to work on a single file, together.               |                                               |
 
-#### PROS
-* It's a free web app.
-* It's a tool known by all team members, since we're currently doing a bootcamp, learning how to use this tool.
-* It provides a vast amount of tools, giving design teams great flexibility to design UIs.
-* It provides functionality helping teams to work on a single file, together.
-
-#### CONS
-* Limited amount of files to work on on free version.
 
 ### Conclusion
 (Mauro) It's kind of the only proposal we have.
 
 ## Testing
 ### Postman
-(PostMan)[https://www.postman.com/] is a platform for collaborative API development.
+[PostMan](https://www.postman.com/) is a platform for collaborative API development.
 It allows for prototype, documentation and testing for all team APIs in one place.
 
 ### cURL
-(cURL)[https://curl.se/] is a command line tool used to transfer data.
+[cURL](https://curl.se/) is a command line tool used to transfer data.
 
-#### PROS
-* Lightweight tool.
-* Supports an enormous amount of protocols, such as FTP, HTTP, HTTPS, SOCKS4, TCP and more.
-
-#### CONS
-* Doesn't allow team collaboration.
+| **PROS**                                             | **CONS**                          |
+|------------------------------------------------------|-----------------------------------|
+| Lightweight tool.                                    | Doesn't allow team collaboration. |
+| Supports an enormous amount of protocols, such as FTP, HTTP, HTTPS, SOCKS4, TCP, and more.|
 
 ### Karma
 
@@ -38,13 +34,13 @@ It allows for prototype, documentation and testing for all team APIs in one plac
 
 ## Object Relational Mapping (ORM)
 ### Entity Framework Core
-(Entity Framework Core)[https://learn.microsoft.com/es-es/ef/core/] is an Object Relational Mapping tool, allowing .NET developers to work on a database using .NET objects.
+[Entity Framework Core](https://learn.microsoft.com/es-es/ef/core/) is an Object Relational Mapping tool, allowing .NET developers to work on a database using .NET objects.
 
 ### Conclusion
 
 ## Frontend
 ### Angular Material
-(Angular Material)[https://material.angular.io/] is a component library, based on Material Design, designed specially for Angular.
+[Angular Material](https://material.angular.io/) is a component library, based on Material Design, designed specially for Angular.
 
 #### PROS
 * Built by the Angular Team
@@ -76,6 +72,42 @@ It's built on Angular and bootstrap.
 * Good for quick basic charts
 * Large community and documentation
 
+#### Example
+This minimal setup demonstrates how to display a basic chart in an Angular app.
+
+**app.component.ts**
+```typescript
+import { Component, OnInit } from '@angular/core';
+import { Chart, registerables } from 'chart.js';
+// Register Chart.js components globally
+Chart.register(...registerables);
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css'],
+})
+export class AppComponent implements OnInit {
+  chart: any;
+
+  ngOnInit(): void {
+    this.chart = new Chart('MyChart', this.config)
+  }
+
+public config: any = {
+    type: 'bar',
+    data: {},
+    options: {}
+  }
+}
+```
+
+**app.component.ts**
+```html
+<div class="chart">
+  <canvas id="MyChart">{{ chart }}</canvas>
+</div>
+```
 ### NGX Charts
 (NGX Charts)[https://swimlane.gitbook.io/ngx-charts] is an Angular-specific chart framework.
 * Offers a wide variety of chart types including heat maps
@@ -89,6 +121,51 @@ It's built on Angular and bootstrap.
 * Better performance in Angular applications
 * Active community of Angular developers
 
+#### Example
+Here's a simple example of how to use ngx-charts in an Angular app.
+**app.module.ts**
+
+```typescript
+import { NgxChartsModule } from '@swimlane/ngx-charts';
+
+@NgModule({
+  declarations: [
+    // Your components here
+  ],
+  imports: [
+    // Other modules
+    NgxChartsModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
+**app.component.ts**
+```typescript
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  barChartData = [
+    { name: 'A', value: 10 },
+    { name: 'B', value: 20 },
+    { name: 'C', value: 15 }
+  ];
+}
+```
+**app.component.html
+```typescript
+<ngx-charts-bar-vertical
+  [view]="[500,300]"
+  [results]="barChartData">
+</ngx-charts-bar-vertical>
+```
+
 ### D3
 (D3)[https://d3js.org/] is a Javascript library used to visualize data on the browser. It allows interactive, dynamic data visualization.
 
@@ -99,22 +176,117 @@ It's built on Angular and bootstrap.
 * Offers tools to quickly visualize data, such as a CSV Parser
 * Offers a quick way to represent a map of the USA
 * Light-weight (npm package is 871 kB)
-
 #### CONS
-* Is unknown how easy would be to provide maps for aountries other than the USA
+* Is unknown how easy would be to provide maps for countries other than the USA
+
+#### Example
+Here is a simple example of how to integrate D3.js into an Angular application
+**app.component.ts**
+```typescript
+// Example of an Angular component encapsulating a D3.js visualization
+import { Component, ElementRef, OnInit, OnDestroy } from '@angular/core';
+import * as d3 from 'd3';
+
+@Component({
+  selector: 'app-d3-chart',
+  template: '<div class="chart"></div>',
+  styleUrls: ['./d3-chart.component.css']
+})
+export class D3ChartComponent implements OnInit, OnDestroy {
+  constructor(private elementRef: ElementRef) {}
+
+  ngOnInit(): void {
+    // Initialize D3.js chart within the component's native element
+    const svg = d3.select('figure#barChart')
+      .append('svg')
+      .attr('width', 400)
+      .attr('height', 200)
+      .append('circle')
+      .attr('cx', 200)
+      .attr('cy', 100)
+      .attr('r', 50)
+      .style('fill', 'red');
+  }
+
+  ngOnDestroy(): void {
+    // Clean up D3.js chart when component is destroyed
+    d3.select(this.elementRef.nativeElement).select('.chart').selectAll('*').remove();
+  }
+}
+```
+**app.component.html**
+```html
+<figure id="barChart"></figure>
+```
 
 ### Apexcharts
 (Apexcharts)[https://apexcharts.com/] is a Javascript library for making modern and Interactive Charts
 
-#### PROS
-* Free
-* Open-source
-* Offers a vast amount of chart types, including heat maps and normal maps
+| **PROS**                                    | **CONS**                                  |
+|---------------------------------------------|-------------------------------------------|
+| Free                                        | Doesn't allow a way to implement maps    |
+| Open-source                                 | npm's package is heavy (4.9 MB)          |
+| Offers a vast amount of chart types, including heat maps and normal maps |                                           |
 
-#### CONS
-* Doesn't allow a way to implement maps
-* npm's package is heavy (4.9 MB)
 
+#### Example
+Here is a simple of example of a chart using Apexcharts
+**app.component.ts**
+```typescript
+import { Component, ViewChild } from "@angular/core";
+
+import {
+  ChartComponent, ApexAxisChartSeries, ApexChart, ApexXAxis, ApexTitleSubtitle
+} from "ng-apexcharts";
+
+export type ChartOptions = {
+  series: ApexAxisChartSeries;
+  chart: ApexChart;
+  xaxis: ApexXAxis;
+  title: ApexTitleSubtitle;
+};
+
+@Component({
+  selector: "app-root",
+  templateUrl: "./app.component.html",
+  styleUrls: ["./app.component.css"]
+})
+export class AppComponent {
+  @ViewChild("chart") chart: ChartComponent;
+  public chartOptions: Partial<ChartOptions>;
+  constructor() {
+    this.chartOptions = {
+      series: [
+        {
+          name: "My-series",
+          data: [10, 41, 35, 51, 49, 62, 69, 91, 148]
+        }
+      ],
+      chart: {
+        height: 350,
+        type: "bar"
+      },
+      title: {
+        text: "My First Angular Chart"
+      },
+      xaxis: {
+        categories: ["Jan", "Feb",  "Mar",  "Apr",  "May",  "Jun",  "Jul",  "Aug", "Sep"]
+      }
+    };
+  }
+}
+```
+**app.component.html
+```html
+ <div style="text-align:center">
+  <apx-chart
+    [series]="chartOptions.series"
+    [chart]="chartOptions.chart"
+    [xaxis]="chartOptions.xaxis"
+    [title]="chartOptions.title"
+  ></apx-chart>
+</div>
+```
 ### Conclusion
 (David) In conclusion, I think we should use NGX Charts, primarily because it has native integration within Angular. However, I don't have experience using Angular or NGX Charts, so we should consult with the front-end trainer to know what other details we should take into account. However Chart JS is a good tool too, we should keep it as a second option.
 
@@ -122,14 +294,12 @@ It's built on Angular and bootstrap.
 ### Angular 19
 (Angular)[https://angular.dev/] is a front-end, component based framework, built on Typescript.
 
-#### PROS
-* Currently doing a bootcamp were all team members are learning it.
-* Support from trainer when in trouble
-* Usage of Typescript, meaning help from type checking
-* Usage of components, allowing development of reusable code.
-
-#### CONS
-* Lack of experience
+| **PROS**                                                         | **CONS**               |
+|------------------------------------------------------------------|------------------------|
+| Currently doing a bootcamp where all team members are learning it | Lack of experience    |
+| Support from trainer when in trouble                             |                        |
+| Usage of Typescript, meaning help from type checking             |                        |
+| Usage of components, allowing development of reusable code       |                        |
 
 ### Conclusion
 
@@ -163,11 +333,6 @@ It's built on Angular and bootstrap.
 
 #### Conclusion
 
-## Documentation
-### Swagger
-(Swagger)[https://swagger.io/] 
-
-### Conclusion
 
 ## Container
 ### Docker
