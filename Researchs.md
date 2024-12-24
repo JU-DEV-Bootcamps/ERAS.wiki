@@ -310,9 +310,15 @@ export class AppComponent {
 ### ASP.NET 8
 [ASP.NET](https://dotnet.microsoft.com/es-es/apps/aspnet)
 
+#### Introduction
+.NET 8 is the latest version of Microsoft's .NET platform, released in November 2023 as a Long-Term Support (LTS) version. This release marks an important step in the platform's evolution, consolidating the improvements from previous versions and offering new features and enhancements. Below, we will detail the key reasons to use .NET 8 and the impact it has on application development.
+
 #### PROS
 * Thought to develop monolithic web applications
 * [Long Term Support](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) until November 2026
+* .NET 8 improves the tools available for developers, such as the CLI (Command-Line Interface), Visual Studio IDE, and Visual Studio Code.
+* .NET MAUI enables the development of mobile and desktop applications for iOS, Android, Windows, and macOS with a single codebase.
+* Compatibility and Easy Migration 
 
 ### ASP.NET Core 3.1
 [ASP.NET Core](https://dotnet.microsoft.com/es-es/learn/aspnet/what-is-aspnet-core) is a modern web development framework, running on Linux, Windows, macOS and Docker.
@@ -335,7 +341,7 @@ export class AppComponent {
 > .....
 
 #### Conclusion
-
+Using .NET 8 is a great choice for new development projects as well as migrating existing applications. Its platform unification, performance improvements, cross-platform compatibility, and developer productivity features make it ideal for developers building modern, secure, and scalable applications. As an LTS version, .NET 8 provides long-term stability, which is crucial for enterprise-level applications and critical projects. If you’re looking to build applications that run across multiple platforms and environments, .NET 8 is the platform to choose.
 
 ## Container
 ### Docker
