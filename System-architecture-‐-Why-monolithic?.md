@@ -51,47 +51,45 @@ Designing a monolithic architecture with future scalability in mind requires ado
 * **Domain-Oriented Monolith**: This approach uses principles from Domain-Driven Design (DDD) to organize the monolith into bounded contexts, each representing a distinct domain of the business. Its key principles are: Define clear boundaries for each domain, use domain models to encapsulate business rules and ensure that bounded contexts interact through well-defined APIs or domain events.
 
 ## Common architecture styles used
-When designing a monolithic system that is modular and scalable, architecture styles play a critical role in defining the internal structure. These styles provide guidelines for organizing the codebase and dependencies, ensuring the system is maintainable and adaptable for future growth.
-
-### Hexagonal Architecture (Ports and Adapters)
-Pattern: Modular Monoliths or Domain-Oriented Monoliths. 
-Hexagonal Architecture organizes the application into a core logic surrounded by interfaces for communication with the outside world. These interfaces are categorized as "ports" (input/output operations) and "adapters" (implementations of these ports).
-
-Its key principles are:
-* The core domain logic is independent of external frameworks, databases, or user interfaces.
-* Ports define the input and output boundaries, while adapters implement these boundaries (e.g., database connectors, API interfaces).
-And its benefits are:
-* Facilitates replacement or addition of adapters (e.g., switching databases).
-* Modular design makes it easier to extract parts of the monolith into microservices.
-
-![Hexagonal Architecture](https://miro.medium.com/v2/resize:fit:1170/1*aD3zDFzcF5Y2_27dvU213Q.png)
-
-### Onion Architecture
-Pattern: Domain-Oriented Monoliths. Onion Architecture organizes the system in concentric layers, with the domain model at the core. Each layer depends on the one closer to the core but is unaware of outer layers. 
-
-Its key principles are:
-* The innermost layer contains domain entities and business logic.
-* Outer layers include application services, infrastructure, and UI, interacting with the core through interfaces.
-
-![Onion Architecture](https://dz2cdn1.dzone.com/storage/temp/4436217-kolka.png)
+When designing a monolithic system that is modular and scalable, architecture styles or design patterns play a critical role in defining the internal structure. These patterns provide guidelines for organizing the codebase and dependencies, ensuring the system is maintainable and adaptable for future growth.
 
 ### Clean Architecture
-Pattern: Modular Monoliths and Layered Monoliths. Clean Architecture emphasizes separating use cases, domain logic, and external systems through well-defined layers. It extends the principles of Onion Architecture by focusing on the independence of each layer.
+Clean Architecture, proposed by Robert C. Martin, is a software design philosophy that emphasizes the separation of concerns into well-defined layers. This approach aims to create systems that are more maintainable, scalable, and testable.
 
 Its key principles are:
-* Entities (business models) form the innermost layer, followed by use cases (application-specific rules).
-* External systems (e.g., UI, database) form the outermost layer, interacting with inner layers through interfaces.
-* Dependency rules ensure nothing in an inner layer depends on something in an outer layer.
+* Separation of Concerns: Different aspects of the application (e.g., business logic, user interface, data access) are separated into distinct layers.
+* Dependency Rule: High-level modules should not depend on low-level modules. Both should depend on abstractions.
+* Testability: The architecture should facilitate easy testing of the system by isolating components.
+* Flexibility: The system should be flexible enough to adapt to changes in requirements or technologies.
 
 ![Clean Architecture](https://cdn-media-1.freecodecamp.org/images/YsN6twE3-4Q4OYpgxoModmx29I8zthQ3f0OR)
 
+### Onion Architecture
+Onion Architecture is a software design approach that emphasizes the separation of concerns and the dependency inversion principle. It organizes the system into concentric layers, with the domain model at the core. Each layer depends on the one closer to the core but is unaware of outer layers. 
+
+Its key principles are:
+* Domain-Centric: The core of the architecture is the domain model, which contains the business logic and domain entities.
+* Dependency Inversion: Outer layers include application services, infrastructure, and UI, interacting with the core through interfaces.
+* Separation of Concerns: Different aspects of the application are separated into distinct layers, each with a specific responsibility.
+
+![Onion Architecture](https://dz2cdn1.dzone.com/storage/temp/4436217-kolka.png)
+
+### Hexagonal Architecture
+Hexagonal Architecture, also known as the "Ports and Adapters" architecture, is a design pattern that aims to create a flexible and maintainable system by decoupling the core business logic from external dependencies. 
+
+It organizes the application into a core logic surrounded by interfaces for communication with the outside world. These interfaces are categorized as "ports" (input/output operations) and "adapters" (implementations of these ports).
+
+Its key principles are:
+* Decoupling: The core business logic is isolated from external systems like databases, user interfaces, and other services.
+* Ports and Adapters: The architecture defines "ports" as interfaces for communication and "adapters" as implementations of these interfaces.
+* Flexibility: The architecture allows for easy replacement or addition of external systems without affecting the core logic.
+
+![Hexagonal Architecture](https://miro.medium.com/v2/resize:fit:1170/1*aD3zDFzcF5Y2_27dvU213Q.png)
+
 # Resources
 [Article: Monolithic Architecture](https://www.ibm.com/think/topics/monolithic-architecture)
-
 [Video: Choosing the correct architecture](https://youtu.be/a8YpqVbtf6A?si=S_wfDPA5cxhGLi8B)
-
 [Article: Architecture Key Considerations](https://www.codesee.io/learning-center/application-architecture#key-considerations)
-
 [Video: Monolith to Microservices](https://youtu.be/Ef_bf8sHj7E?si=Qef7ltXBzj6qCVAJ)
-
+[Article: Clean Architecture](https://medium.com/@diego.coder/introducci%C3%B3n-a-las-clean-architectures-723fe9fe17fa)
 [Docs: Common Architectures with ASP.NET](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures#clean-architecture)
