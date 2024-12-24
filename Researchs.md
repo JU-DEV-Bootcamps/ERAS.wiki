@@ -47,7 +47,7 @@ It allows for prototype, documentation and testing for all team APIs in one plac
 * Provides features like DatePicker
 
 ### NG Bootstrap
-(NG Bootstrap)[https://ng-bootstrap.github.io/#/home] is a library which provides common widgets, like carousels, modals and tooltips, making the page's styling process simple.
+[NG Bootstrap](https://ng-bootstrap.github.io/#/home) is a library which provides common widgets, like carousels, modals and tooltips, making the page's styling process simple.
 It's built on Angular and bootstrap.
 > As simple as Angular & Bootstrap CSS. Nothing else. If you know Angular, you also know ng-bootstrap.
 
@@ -61,7 +61,7 @@ It's built on Angular and bootstrap.
 
 ## Charts
 ### Chart js
-(ChartJS)[https://www.chartjs.org/] is a very popular and easy-to-use JavaScript chart library.
+[ChartJS](https://www.chartjs.org/) is a very popular and easy-to-use JavaScript chart library.
 * Offers basic charts like bars, lines, pies, etc.
 * Not specifically designed for Angular
 * Requires a wrapper like ng2-charts to integrate with Angular.
@@ -109,7 +109,7 @@ public config: any = {
 </div>
 ```
 ### NGX Charts
-(NGX Charts)[https://swimlane.gitbook.io/ngx-charts] is an Angular-specific chart framework.
+[NGX Charts](https://swimlane.gitbook.io/ngx-charts) is an Angular-specific chart framework.
 * Offers a wide variety of chart types including heat maps
 * Designed to work natively with Angular
 * Provides a more robust and customizable API than Chart.js
@@ -168,7 +168,7 @@ export class AppComponent {
 ```
 
 ### D3
-(D3)[https://d3js.org/] is a Javascript library used to visualize data on the browser. It allows interactive, dynamic data visualization.
+[D3](https://d3js.org/) is a Javascript library used to visualize data on the browser. It allows interactive, dynamic data visualization.
 
 #### PROS
 * Free
@@ -222,7 +222,7 @@ export class D3ChartComponent implements OnInit, OnDestroy {
 ```
 
 ### Apexcharts
-(Apexcharts)[https://apexcharts.com/] is a Javascript library for making modern and Interactive Charts
+[Apexcharts](https://apexcharts.com/) is a Javascript library for making modern and Interactive Charts
 
 | **PROS**                                    | **CONS**                                  |
 |---------------------------------------------|-------------------------------------------|
@@ -295,7 +295,7 @@ export class AppComponent {
 
 ## Frontend
 ### Angular 19
-(Angular)[https://angular.dev/] is a front-end, component based framework, built on Typescript.
+[Angular](https://angular.dev/) is a front-end, component based framework, built on Typescript.
 
 | **PROS**                                                         | **CONS**               |
 |------------------------------------------------------------------|------------------------|
@@ -308,25 +308,25 @@ export class AppComponent {
 
 ## Backend
 ### ASP.NET 8
-(ASP.NET)[https://dotnet.microsoft.com/es-es/apps/aspnet]
+[ASP.NET](https://dotnet.microsoft.com/es-es/apps/aspnet)
 
 #### PROS
 * Thought to develop monolithic web applications
-* (Long Term Support)[https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core] until November 2026
+* [Long Term Support](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) until November 2026
 
 ### ASP.NET Core 3.1
-(ASP.NET Core)[https://dotnet.microsoft.com/es-es/learn/aspnet/what-is-aspnet-core] is a modern web development framework, running on Linux, Windows, macOS and Docker.
+[ASP.NET Core](https://dotnet.microsoft.com/es-es/learn/aspnet/what-is-aspnet-core) is a modern web development framework, running on Linux, Windows, macOS and Docker.
+.NET 5.0, developed later on, is the union between .NET Core 3.1 and .NET Framework 4.0. Future .NET versions (6.0, 7.0 and 8.0) are improvements of them.
 
-#### PROS
-* Multi-platform
-* Open Source
-* Runs on Docker
-* Considered as "pretty stable" by Trainer
-* It contains technologies like Razor Pages, allowing for developers to insert C# code alongside Javascript
-* Different ASP.NET Core version can coexist on the same server
-
-#### CONS
-* (Long Term Support)[https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core] has ended on 2022
+| **PROS**                                                                                   | **CONS**                                      |
+|--------------------------------------------------------------------------------------------|-----------------------------------------------|
+| Multi-platform                                                                             | [Long Term Support](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) has ended on 2022            |
+| Open Source                                                                                | Uses C# 8.0 |
+| Runs on Docker                                                                             | Microsoft itself suggests start migrating to .NET 6.0|
+| Considered as "pretty stable" by Trainer                                                   ||
+| 3.1 version has a wide public adoption                                                     ||
+| It contains technologies like Razor Pages, allowing for developers to insert C# code alongside Javascript ||
+| Different ASP.NET Core version can coexist on the same server                              ||
 
 ### Conclusion
 
@@ -339,7 +339,7 @@ export class AppComponent {
 
 ## Container
 ### Docker
-(Docker)[https://www.docker.com/] is a software platform that allows you to build, test, and deploy applications quickly.
+[Docker](https://www.docker.com/) is a software platform that allows you to build, test, and deploy applications quickly.
 Docker packages software into standardized units called containers that have everything the software needs to run including libraries, system tools, code, and runtime.
 
 #### PROS
@@ -360,13 +360,13 @@ Docker packages software into standardized units called containers that have eve
 
 ## CI/CD
 ### GitLab
-(GitLab)[https://about.gitlab.com/]
+[GitLab](https://about.gitlab.com/)
 
 #### PROS
 * Free tier with limitations (5 users per top-level group and 400 compute minutes per month)
 
 ### Github Actions
-(GitHub Actions)[https://github.com/features/actions]
+[GitHub Actions](https://github.com/features/actions)
 
 #### PROS
 * Free tier with limitations (500MB and 2000CI/CD minutes)
