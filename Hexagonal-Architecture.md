@@ -60,6 +60,9 @@ MyHexagonalApp/
 
 # Onion Architecture
 
+![image](https://github.com/user-attachments/assets/14e243c2-9001-4264-be08-df63e398a661)
+
+
 It is an architecture variant of Clean Architecture that focuses on organizing code into concentric layers, where the core of the system is at the center and the outer layers represent different levels of abstraction and implementation details.
 
 One of the key differences between Onion Architecture and Clean Architecture is how they approach the dependency management problem.
