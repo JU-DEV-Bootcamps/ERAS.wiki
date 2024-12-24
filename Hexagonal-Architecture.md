@@ -39,21 +39,15 @@ Hexagonal Architecture is ideal when:
 ```
 MyHexagonalApp/
 |-- Core/
-|   |-- Entities/
-|   |   |-- Customer.cs
-|   |-- Interfaces/
-|       |-- IRepository.cs
-|       |-- INotificationService.cs
-|   |-- Services/
-|       |-- CustomerService.cs
+|   |-- Domain/
+|       |-- Entities/
+|       |-- Services/
+|-- Application/
+|   |-- UseCases/ 
+|   |-- Ports/
+|       |-- Input/
+|       |-- OutPut/
 |
-|-- Infrastructure/
-|   |-- Data/
-|       |-- Repository.cs
-|   |-- Notifications/
-|       |-- EmailNotificationService.cs
-|
-|-- API/
+|-- Adapters/
 |   |-- Controllers/
-|       |-- CustomerController.cs
 ```
