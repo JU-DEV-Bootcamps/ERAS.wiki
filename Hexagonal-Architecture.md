@@ -75,4 +75,25 @@ Onion Architecture explicitly separates technical concerns from business logic b
 
 ![image](https://github.com/user-attachments/assets/02716456-9eba-4ae0-a050-2ef3906ad95a)
 
+### Onion example folder structure
 
+```
+src/
+|-- Domain/
+|   |-- Entities/
+|   |-- Repositories/
+|   |-- Services/
+|-- Application/
+|   |-- UseCases/ 
+|   |-- Dtos/
+|   |-- Mappers/
+|
+|-- Infrastructure/
+|   |-- Persistence/
+|   |-- Services/
+|   |-- External/
+|-- Presentation/
+|   |-- Controllers/
+|   |-- Views/
+|   |-- Routes/
+```
