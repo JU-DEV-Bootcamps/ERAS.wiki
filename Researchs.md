@@ -123,6 +123,7 @@ public config: any = {
 
 #### Example
 Here's a simple example of how to use ngx-charts in an Angular app.
+
 **app.module.ts**
 
 ```typescript
@@ -181,6 +182,7 @@ export class AppComponent {
 
 #### Example
 Here is a simple example of how to integrate D3.js into an Angular application
+
 **app.component.ts**
 ```typescript
 // Example of an Angular component encapsulating a D3.js visualization
@@ -231,6 +233,7 @@ export class D3ChartComponent implements OnInit, OnDestroy {
 
 #### Example
 Here is a simple of example of a chart using Apexcharts
+
 **app.component.ts**
 ```typescript
 import { Component, ViewChild } from "@angular/core";
