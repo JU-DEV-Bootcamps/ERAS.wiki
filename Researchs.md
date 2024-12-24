@@ -134,25 +134,26 @@ It's built on Angular and bootstrap.
 ### Conclusion
 
 ## Backend
-### ASP.NET
+### ASP.NET 8
 (ASP.NET)[https://dotnet.microsoft.com/es-es/apps/aspnet]
 
 #### PROS
 * Thought to develop monolithic web applications
+* (Long Term Support)[https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core] until November 2026
 
-#### CONS
-* Runs only on Windows
-* Propietary software
-
-### ASP.NET Core
+### ASP.NET Core 3.1
 (ASP.NET Core)[https://dotnet.microsoft.com/es-es/learn/aspnet/what-is-aspnet-core] is a modern web development framework, running on Linux, Windows, macOS and Docker.
 
 #### PROS
 * Multi-platform
 * Open Source
 * Runs on Docker
-* It contains technologies like Razor Pages, allowing for developers to insert C# code alongside javascript
+* Considered as "pretty stable" by Trainer
+* It contains technologies like Razor Pages, allowing for developers to insert C# code alongside Javascript
 * Different ASP.NET Core version can coexist on the same server
+
+#### CONS
+* (Long Term Support)[https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core] has ended on 2022
 
 ### Conclusion
 
