@@ -95,7 +95,7 @@ src/
 │   │   │   ├── services/    
 │   │   │   ├── pages/
 │   │   │   └── module-one-routing.module.ts
-│   │   └── module-two/     
+│   │   └── feature-two/     
 │   │
 │   ├── shared/
 │   │   ├── components/     
