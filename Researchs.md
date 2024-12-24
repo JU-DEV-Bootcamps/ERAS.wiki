@@ -158,7 +158,7 @@ export class AppComponent {
   ];
 }
 ```
-**app.component.html
+**app.component.html**
 ```typescript
 <ngx-charts-bar-vertical
   [view]="[500,300]"
@@ -276,7 +276,7 @@ export class AppComponent {
   }
 }
 ```
-**app.component.html
+**app.component.html**
 ```html
  <div style="text-align:center">
   <apx-chart
