@@ -87,7 +87,6 @@ src/
 |   |-- UseCases/ 
 |   |-- Dtos/
 |   |-- Mappers/
-|
 |-- Infrastructure/
 |   |-- Persistence/
 |   |-- Services/
