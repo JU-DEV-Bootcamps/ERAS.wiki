@@ -20,7 +20,11 @@ This endpoint returns all the evaluations related to the API key. (Even if there
 
 
 
-* GET https://staging.cosmic-latte.com/api/1.0/evaluations FILTER
+* GET https://staging.cosmic-latte.com/api/1.0/evaluations?$filter=parent eq 'evaluationSets:<ID Questionnaire>'
+* GET https://staging.cosmic-latte.com/api/1.0/evaluations?$filter=name eq '<NOMBRE DE CUESTIONARIO>' => NO PUEDE LLEVAR SLASH EL NOMBRE "/"
+* GET https://staging.cosmic-latte.com/api/1.0/evaluations?$filter=contains(name, 'Encuesta de caracterización - Académico') => NO PUEDE LLEVAR SLASH EL NOMBRE "/"
+
+
 
 
 
