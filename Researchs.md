@@ -11,14 +11,14 @@
 
 
 ### Conclusion
-(Mauro) It's kind of the only proposal we have.
+(Mauro) It's the only proposal we have.
 
 ## Testing
-### Postman
+### (API) Postman
 [PostMan](https://www.postman.com/) is a platform for collaborative API development.
 It allows for prototype, documentation and testing for all team APIs in one place.
 
-### cURL
+### (API) cURL
 [cURL](https://curl.se/) is a command line tool used to transfer data.
 
 | **PROS**                                             | **CONS**                          |
@@ -26,7 +26,7 @@ It allows for prototype, documentation and testing for all team APIs in one plac
 | Lightweight tool.                                    | Doesn't allow team collaboration. |
 | Supports an enormous amount of protocols, such as FTP, HTTP, HTTPS, SOCKS4, TCP, and more.|
 
-### Karma
+### (Front-end) Karma
 Karma is a test runner for JavaScript, commonly used in Angular applications to execute unit tests in a real browser environment. It allows you to run tests, like those written with Jasmine or Mocha, in multiple browsers, ensuring that your Angular application behaves correctly across different environments.
 #### How Karma Works with Angular:
 - Test Execution: Karma launches a browser, loads your application code, and then runs the tests (usually written in Jasmine, a popular testing framework).
@@ -34,15 +34,19 @@ Karma is a test runner for JavaScript, commonly used in Angular applications to 
 - Configuration: Karma is typically configured via a configuration file (usually karma.conf.js).
 - Continuous Integration (CI): Karma integrates well with CI tools like Jenkins, Travis CI, or CircleCI, running tests on every code change to ensure your application is bug-free.
 
-### xUnit
+### (Back-end) xUnit
 
 ### Conclusion
+(Mauro) For API Testing, we'll use Postman, given we already count with a JSON file, providing us with cosmic latte endpoints.
+For frontend testing, only Karma was proposed.
+For backend testing, only xUnit was proposed. 
 
 ## Object Relational Mapping (ORM)
 ### Entity Framework Core
 [Entity Framework Core](https://learn.microsoft.com/es-es/ef/core/) is an Object Relational Mapping tool, allowing .NET developers to work on a database using .NET objects.
 
 ### Conclusion
+(Mauro) Entity Framework Core is the only proposal we have and one team member already has experience with it.
 
 ## Frontend
 ### Angular Material
@@ -64,6 +68,7 @@ It's built on Angular and bootstrap.
 * Accesible elements. They already have their aria attributes
 
 ### Conclusion
+(Mauro) Given that Angular Material was designed by the same team who made Angular, we expect the best integration from it.
 
 ## Charts
 ### Chart js
@@ -311,6 +316,7 @@ export class AppComponent {
 | Usage of components, allowing development of reusable code       |                        |
 
 ### Conclusion
+(Mauro) Angular is the only contender, since it's the only contender we're all familiar with and its PROS outweigh its CONS.
 
 ## Backend
 ### ASP.NET 8
@@ -361,7 +367,7 @@ Enhancements in support for reactive applications, such as integration with fram
 | Different ASP.NET Core version can coexist on the same server                              ||
 
 ### Conclusion
-Using .NET 8 is a great choice for new development projects as well as migrating existing applications. Its platform unification, performance improvements, cross-platform compatibility, and developer productivity features make it ideal for developers building modern, secure, and scalable applications. As an LTS version, .NET 8 provides long-term stability, which is crucial for enterprise-level applications and critical projects. If you’re looking to build applications that run across multiple platforms and environments, .NET 8 is the platform to choose.
+(Manuel) Using .NET 8 is a great choice for new development projects as well as migrating existing applications. Its platform unification, performance improvements, cross-platform compatibility, and developer productivity features make it ideal for developers building modern, secure, and scalable applications. As an LTS version, .NET 8 provides long-term stability, which is crucial for enterprise-level applications and critical projects. If you’re looking to build applications that run across multiple platforms and environments, .NET 8 is the platform to choose.
 
 ## Data analysis
 ### .....
