@@ -91,10 +91,8 @@ src/
 |   |   |   |   auth.guard.spec.ts
 |   |   |   |   auth.guard.ts
 |   |   |   |   auth.routes.ts
-│   │   |   └── pages/
-│   │   ├── models/          
-│   │   ├── services/        
-│   │   └── utilities/
+│   │   |   └── pages/       
+│   │   └── other-core-function/
 │   │
 │   ├── features/
 │   │   ├── feature-one/     
