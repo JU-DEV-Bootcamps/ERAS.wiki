@@ -84,17 +84,25 @@ The given Angular project structure is designed to promote scalability, maintain
 src/
 ├── app/
 │   ├── core/
+|   |   ├── auth (example)
+|   |   |   ├── auth.service.ts
+|   |   |   |   auth.service.spec.ts
+|   |   |   |   auth.model.ts
+|   |   |   |   auth.guard.spec.ts
+|   |   |   |   auth.guard.ts
+|   |   |   |   auth.routes.ts
+│   │   |   └── pages/
 │   │   ├── models/          
 │   │   ├── services/        
-│   │   ├── utilities/       
-│   │   └── core.module.ts   
+│   │   └── utilities/
 │   │
 │   ├── features/
 │   │   ├── feature-one/     
 │   │   │   ├── components/  
+│   │   │   ├── models/
 │   │   │   ├── services/    
 │   │   │   ├── pages/
-│   │   │   └── module-one-routing.module.ts
+│   │   │   └── featureone.routes.ts
 │   │   └── feature-two/     
 │   │
 │   ├── shared/
@@ -103,8 +111,12 @@ src/
 │   │   ├── pipes/          
 │   │   └── shared.module.ts
 │   │
-│   ├── app-routing.module.ts
-│   └── app.module.ts        
+│   ├── app.component.css
+│   ├── app.component.html
+│   ├── app.component.spec.ts
+│   ├── app.component.ts
+│   ├── app.config.ts
+│   └── app.routes.ts        
 │
 ├── assets/                  
 ├── environments/            
