@@ -320,6 +320,26 @@ export class AppComponent {
 * .NET MAUI enables the development of mobile and desktop applications for iOS, Android, Windows, and macOS with a single codebase.
 * Compatibility and Easy Migration 
 
+#### IMPROVEMENTS
+*Platform Unification:
+.NET 8 offers a unified platform that allows developers to work consistently across different types of applications, such as web, desktop, mobile, and cloud-based applications. The ability to share code across platforms simplifies the architecture and reduces complexity in projects running on different devices and environments. This reduces both development and maintenance time.
+* Performance Improvements:
+With each new release, .NET continues to optimize its performance, and .NET 8 is no exception. Improvements in JIT (Just-In-Time) compilation, garbage collection optimization, and more efficient thread execution make applications built on .NET 8 faster and more resource-efficient. This is particularly important for high-performance applications and systems requiring scalability and efficiency, such as web services or cloud-based applications.
+* Cross-Platform Compatibility:
+.NET 8 strengthens its cross-platform compatibility, allowing applications to run efficiently not only on Windows but also on Linux and macOS. This flexibility is crucial for businesses operating in mixed environments or planning to extend their applications to various devices, such as mobile phones and cloud servers.
+* Enhanced Developer Productivity:
+.NET 8 is designed to improve developer productivity. Tools like Visual Studio and C# features have been optimized to make writing and maintaining code easier. Additionally, improvements in development tool integration and debugging experience accelerate application creation and troubleshooting.
+* Long-Term Stability and Support (LTS):
+As an LTS (Long-Term Support) version, .NET 8 offers long-term stability with extended support, which is critical for enterprise projects or mission-critical applications that need regular security updates and enhancements without disruption. This reduces compatibility risks and ensures your application remains secure and functional over the years.
+* Security Enhancements:
+.NET 8 includes key security improvements, such as new features to protect applications against emerging vulnerabilities, better authentication and authorization mechanisms, and stronger encryption. This is essential for building applications that handle sensitive data or are deployed in environments where security is a priority, such as financial or healthcare sectors.
+* Container and Cloud Compatibility:
+.NET 8 improves integration with container platforms like Docker and Kubernetes, making it easier to deploy, scale, and manage applications in the cloud. This makes .NET 8 an ideal platform for microservices-based applications and distributed architectures, which are increasingly being adopted by businesses of all sizes.
+* Rich Ecosystem of Libraries and Tools:
+.NET 8 maintains and expands a highly active ecosystem of libraries and frameworks, such as ASP.NET Core, Entity Framework Core, and MAUI (for cross-platform applications). This allows developers to leverage a wide range of pre-built solutions, which accelerates development and reduces the amount of code needed to create robust applications.
+* Reactive and Real-Time Development:
+Enhancements in support for reactive applications, such as integration with frameworks like Blazor and SignalR, make .NET 8 an ideal platform for developing real-time, highly interactive web applications. This is particularly useful for collaborative apps, messaging services, gaming, and other dynamic experiences.
+
 ### ASP.NET Core 3.1
 [ASP.NET Core](https://dotnet.microsoft.com/es-es/learn/aspnet/what-is-aspnet-core) is a modern web development framework, running on Linux, Windows, macOS and Docker.
 .NET 5.0, developed later on, is the union between .NET Core 3.1 and .NET Framework 4.0. Future .NET versions (6.0, 7.0 and 8.0) are improvements of them.
