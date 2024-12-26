@@ -1,13 +1,6 @@
-# Endpoints
-## Nomenclature
-* Questionnaire
-* Evaluation
-*  ... 
-*  ... 
-*  ... 
+# Endpoints to obtain survey information
 
-## Authorization: Add header "x-apikey" with Api key
-
+_Authorization: Add header "x-apikey" with Api key_
 
 ## Evaluations 
 ### Get all evaluations: 
@@ -21,6 +14,9 @@ This endpoint returns all the evaluations related to the API key. (Even if there
 
 ![image](https://github.com/user-attachments/assets/69eb4c5b-aa8c-43c4-8f8f-2bcb1bd6a1ed)
 
+***
+
+
 
 ### Get results of an evaluation by its ID (sent in the body)
 POST: https://staging.cosmic-latte.com/api/1.0/evaluations/exec/evaluationAnswers 
@@ -31,6 +27,8 @@ POST: https://staging.cosmic-latte.com/api/1.0/evaluations/exec/evaluationAnswer
 ![image](https://github.com/user-attachments/assets/0903a483-a1f5-464a-a780-fad56bea1dc5)
 
 
+***
+
 
 ### Get results of a set of evaluations by its ID of questionnaire (This value is in the field "evaluationSets:**ID_Questionnaire**")
 POST: https://staging.cosmic-latte.com/api/1.0/evaluationSets/exec/evaluationsAnswers
@@ -39,5 +37,19 @@ POST: https://staging.cosmic-latte.com/api/1.0/evaluationSets/exec/evaluationsAn
 * Response: List of answers for the questionnaire, all answers in text form
 ![image](https://github.com/user-attachments/assets/12d984e0-9417-484f-ad49-7d6e5bf1f1bf)
 
+***
 
-## 
+# Endpoints to obtain survey information
+
+Steps:
+1. Get questionnaire ID (endpoint api/1.0/evaluations, filter by name)
+2. In the response, in any of the evaluations, there is a property called “parent” that contains a value with the questionnaire id:
+ _"parent": "evaluationSets:ahdcosdMBR8aFsM9D"_
+You have to remove the “evaluationSets:” part and the rest will be the id
+3. Call the evaluationSets/exec/evaluationsAnswers endpoint and within the response:
+* the first array brings the ids of the evaluations made by users that correspond to that questionnaire.
+* The first 10 arrays are information about schedules, start, end and other details
+* After the tenth array, the array of responses to each question in the form begins. Contains the textual response
+
+
+
