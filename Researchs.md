@@ -27,6 +27,12 @@ It allows for prototype, documentation and testing for all team APIs in one plac
 | Supports an enormous amount of protocols, such as FTP, HTTP, HTTPS, SOCKS4, TCP, and more.|
 
 ### Karma
+Karma is a test runner for JavaScript, commonly used in Angular applications to execute unit tests in a real browser environment. It allows you to run tests, like those written with Jasmine or Mocha, in multiple browsers, ensuring that your Angular application behaves correctly across different environments.
+#### How Karma Works with Angular:
+- Test Execution: Karma launches a browser, loads your application code, and then runs the tests (usually written in Jasmine, a popular testing framework).
+- Browser Support: Karma allows tests to be run in multiple browsers simultaneously or in a single browser. It can run tests in headless browsers or actual browsers like Chrome, Firefox, or Safari.
+- Configuration: Karma is typically configured via a configuration file (usually karma.conf.js).
+- Continuous Integration (CI): Karma integrates well with CI tools like Jenkins, Travis CI, or CircleCI, running tests on every code change to ensure your application is bug-free.
 
 ### xUnit
 
