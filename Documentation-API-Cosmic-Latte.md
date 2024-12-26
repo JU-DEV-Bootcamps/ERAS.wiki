@@ -32,7 +32,7 @@ POST: https://staging.cosmic-latte.com/api/1.0/evaluations/exec/evaluationAnswer
 
 
 
-### Get results of a set of evaluations by its ID of questionnaire (..evaluationSets:**ID_Questionnaire**)
+### Get results of a set of evaluations by its ID of questionnaire (This value is in the field "evaluationSets:**ID_Questionnaire**")
 POST: https://staging.cosmic-latte.com/api/1.0/evaluationSets/exec/evaluationsAnswers
 * Requires header with API key
 * Requires body with: **{ "@data": {  "_id": "ID_Questionnaire" } }**
