@@ -397,3 +397,84 @@ Docker packages software into standardized units called containers that have eve
 * Larger community
 
 ### Conclusion
+
+## Husky for CI/CD
+
+### What is Husky and How to use it?
+One way to ensure code quality is by using Git hooks in conjunction with tools like Husky and lint-staged. These tools allow you to automate code quality checks and formatting processes, preventing bad code commits and improving overall development productivity
+
+#### Git hooks
+Git hooks are scripts that can be executed automatically before or after specific Git events, such as committing changes or pushing code to a remote repository. Git hooks play a vital role in improving code quality and maintaining consistency within a development team. By running automated checks and tests before committing or pushing code.
+
+#### Husky and Lint-staged
+Husky is a popular npm package that simplifies the setup and management of Git hooks. It provides an easy-to-use interface for configuring hooks and running scripts based on specific Git events.
+
+Lint-Staged is an npm package designed to run scripts on Git staged files. It allows you to selectively apply code quality checks, formatting, and other tasks only to the files that are staged for the next commit.
+
+* Lint-Staged operates on these staged files and runs the specified scripts or commands against them. This ensures that only the relevant files are processed, making the code quality checks and formatting more efficient.
+
+
+#### Setting up Git Hooks
+Install Husky and Lint-Staged as development dependencies in your project. Using the command: `npm install husky lint-staged --save-dev`
+
+Husky allows you to define hooks by adding a husky section in your package.json file. Define pre-commit hook that runs the lint-staged command. Every time you commit changes, Husky will automatically trigger Lint-Staged to run the specified scripts on the staged files.
+```
+"husky": {
+  "hooks": {
+    "pre-commit": "lint-staged"
+  }
+}
+```
+To define the scripts or commands you want to run on the staged files, you need to create a .lintstagedrc file in the root of your project. This file will contain the configuration for Lint-Staged.
+```
+{
+  "*.{js,jsx}": ["eslint --fix", "git add"],
+  "*.{css,scss}": ["stylelint --fix", "git add"],
+  "*.{json,md}": ["prettier --write", "git add"]
+}
+```
+The scripts run the respective linting or formatting tools and then add the modified files back to the staging area using git add.
+
+
+#### Example: Pre-Commit Hooks - Automating Code Quality Checks
+If you want to run ESLint for JavaScript linting, make sure you have ESLint installed and have a .eslintrc file that defines the linting rules. Install the needed tool: `npm install eslint --save-dev`
+
+The pre-commit hook runs lint-staged and npm test sequentially. So before each commit, Husky will run Lint-Staged to format the staged files and then run your test suite to ensure the code passes all the tests.
+```
+"husky": {
+  "hooks": {
+    "pre-commit": "lint-staged && npm test"
+  }
+}
+```
+To run linting tools as part of pre-commit checks, you need to define the necessary linting scripts in the project's configuration, add an ESLint script to your package.json file:
+```
+"scripts": {
+  "lint:js": "eslint ."
+}
+```
+Then, in the lint-staged configuration, include the ESLint script:
+```
+{
+  "*.js": "npm run lint:js"
+}
+```
+This can be replicated for different git hooks as needed (e.g. pre-push).
+
+### Integrate in CI/CD pipeline for Github
+Husky can enforce code quality checks (like linting and testing) before commits and pushes. This helps catch issues early in the development process, reducing the likelihood of broken code reaching the remote repository.
+
+While Husky operates locally, CI/CD tools like GitHub Actions run in the cloud. Husky ensures that code meets certain standards before it even reaches the CI/CD pipeline, reducing the chances of pipeline failures due to code quality issues.
+
+### Alternatives
+While Husky and Lint-Staged are popular choices for managing Git hooks, there are other alternatives available that may be considered.
+* [pre-commit](https://pre-commit.com/): A flexible framework for managing and maintaining Git hooks in multi-language projects.
+
+* [pre-push](https://www.npmjs.com/package/pre-push): A tool that allows you to run checks and tests before pushing code to a remote repository.
+
+* [Native git-hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks): A collection of Git hooks written in Bash that cover a wide range of use cases.
+
+### Resources
+[How to use Husky and Lint-staged](https://qirolab.com/posts/how-to-use-husky-and-lint-staged-with-git-hooks-automate-code-quality-formatting)
+
+[How to set up Github Actions CI/CD with Husky](https://www.freecodecamp.org/news/how-to-set-up-a-ci-cd-pipeline-with-husky-and-github-actions/#heading-how-to-set-up-a-cicd-pipeline)
