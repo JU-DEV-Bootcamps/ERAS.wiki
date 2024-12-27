@@ -1,73 +1,76 @@
 ## What is AWS EC2?
-Amazon Elastic Compute Cloud (EC2) is a scalable and secure cloud computing service that allows developers to run virtual servers, known as instances. It provides resizable compute capacity, making it suitable for a variety of workloads such as web hosting, application development, and big data analytics.
+Amazon Elastic Compute Cloud (EC2) is a scalable and secure cloud computing service that allows developers to run virtual servers, known as instances. It provides resizable compute capacity, making it suitable for a variety of workloads such as web hosting, application development, and big data analytics
 
 ## Key Features
 
 1. **Compute Options**:
-   - Multiple instance types optimized for different use cases.
-   - Spot Instances for cost savings and Reserved Instances for long-term commitments.
+   - Multiple instance types optimized for different use cases
+   - Spot Instances for cost savings and Reserved Instances for long-term commitments
 2. **Storage**:
-   - Elastic Block Store (EBS): Persistent, block-level storage.
-   - Instance Store: Temporary local storage.
-   - Elastic File System (EFS): Scalable file storage for shared data.
+   - Elastic Block Store (EBS): Persistent, block-level storage
+   - Instance Store: Temporary local storage
+   - Elastic File System (EFS): Scalable file storage for shared data
 3. **Networking**:
-   - Virtual Private Cloud (VPC): Customizable network settings.
-   - Elastic IPs: Static public IPv4 addresses.
+   - Virtual Private Cloud (VPC): Customizable network settings
+   - Elastic IPs: Static public IPv4 addresses
 4. **Security**:
-   - IAM roles for secure access control.
-   - Security Groups as virtual firewalls for instances.
+   - IAM roles for secure access control
+   - Security Groups as virtual firewalls for instances
 5. **Monitoring and Management**:
-   - Amazon CloudWatch for metrics and alarms.
-   - Auto Scaling for managing demand fluctuations.
+   - Amazon CloudWatch for metrics and alarms
+   - Auto Scaling for managing demand fluctuations
+
+![image](https://github.com/user-attachments/assets/a28e5b77-aaf8-4ed4-8c79-c84dd14ff2c9)
+
 
 ## Pricing Models
 
 1. **On-Demand Instances**:
-   - Pay for compute capacity by the hour with no long-term commitments.
-   - Suitable for applications with short-term, spiky, or unpredictable workloads.
+   - Pay for compute capacity by the hour with no long-term commitments
+   - Suitable for applications with short-term, spiky, or unpredictable workloads
 
 2. **Reserved Instances**:
-   - Make a one-time, up-front payment for substantial discounts.
-   - Ideal for applications with steady-state or predictable usage.
+   - Make a one-time, up-front payment for substantial discounts
+   - Ideal for applications with steady-state or predictable usage
 
 3. **Spot Instances**:
-   - Purchase unused EC2 capacity at a reduced rate.
-   - Best for flexible, interruption-tolerant applications.
+   - Purchase unused EC2 capacity at a reduced rate
+   - Best for flexible, interruption-tolerant applications
 
 4. **Savings Plans**:
-   - Commit to a consistent amount of usage for a 1 or 3-year term and save up to 72% on your bill.
-   - Flexible across instance types and regions.
+   - Commit to a consistent amount of usage for a 1 or 3-year term and save up to 72% on your bill
+   - Flexible across instance types and regions
 
 ## Free Tier for New Accounts
 
-- **750 hours/month** of usage for `t2.micro` or `t3.micro` instances for 12 months.
-- **Operating Systems**: Linux/Unix or Windows.
-- **Storage**: Includes 30 GB of EBS (SSD or Magnetic), 2 million I/Os, and 1 GB of snapshot storage.
+- **750 hours/month** of usage for `t2.micro` or `t3.micro` instances for 12 months
+- **Operating Systems**: Linux/Unix or Windows
+- **Storage**: Includes 30 GB of EBS (SSD or Magnetic), 2 million I/Os, and 1 GB of snapshot storage
 
 ### Free Tier Limitations
 
-- Exceeding the Free Tier limits will incur standard charges.
-- Monitor usage through the AWS Management Console to avoid unexpected costs.
-- Set up billing alerts to notify you when usage approaches the Free Tier limits.
+- Exceeding the Free Tier limits will incur standard charges
+- Monitor usage through the AWS Management Console to avoid unexpected costs
+- Set up billing alerts to notify you when usage approaches the Free Tier limits
 
 ## Common Use Cases
 
-1. **Web Hosting**: Scalable solutions for static and dynamic websites.
-2. **Development and Testing**: Isolated environments for application development.
-3. **Big Data Processing**: Run large-scale analytics and machine learning workloads.
-4. **High-Performance Computing (HPC)**: For research simulations and intensive tasks.
-5. **Backup and Disaster Recovery**: Reliable infrastructure for failover and recovery.
+1. **Web Hosting**: Scalable solutions for static and dynamic websites
+2. **Development and Testing**: Isolated environments for application development
+3. **Big Data Processing**: Run large-scale analytics and machine learning workloads
+4. **High-Performance Computing (HPC)**: For research simulations and intensive tasks
+5. **Backup and Disaster Recovery**: Reliable infrastructure for failover and recovery
 
 ## Best Practices
 
-- Use **Auto Scaling** to handle variable demand efficiently.
-- Monitor Free Tier usage to avoid exceeding limits.
-- Secure instances using IAM, key pairs, and security group configurations.
-- Optimize costs by leveraging Spot Instances and terminating unused instances.
-- Backup data regularly using EBS snapshots.
-- Implement least privilege principles for IAM roles and policies.
-- Regularly review and update security group rules to minimize attack surfaces.
-- Use AWS Trusted Advisor to identify cost optimization opportunities.
+- Use **Auto Scaling** to handle variable demand efficiently
+- Monitor Free Tier usage to avoid exceeding limits
+- Secure instances using IAM, key pairs, and security group configurations
+- Optimize costs by leveraging Spot Instances and terminating unused instances
+- Backup data regularly using EBS snapshots
+- Implement least privilege principles for IAM roles and policies
+- Regularly review and update security group rules to minimize attack surfaces
+- Use AWS Trusted Advisor to identify cost optimization opportunities
 
 ## Example Architecture for Angular and .NET Core
 
