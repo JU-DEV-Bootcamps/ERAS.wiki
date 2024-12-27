@@ -26,8 +26,6 @@ POST: https://staging.cosmic-latte.com/api/1.0/evaluations/exec/evaluationAnswer
 * Response: Details of an evaluation
 
 
-![image](https://github.com/user-attachments/assets/81e416b0-4dbd-421c-8e57-2769ba7b13b7)
-
 
 ***
 
@@ -36,7 +34,9 @@ POST: https://staging.cosmic-latte.com/api/1.0/evaluationSets/exec/evaluationsAn
 * Requires header with API key
 * Requires body with: **{ "@data": {  "_id": "ID_Questionnaire" } }**
 * Response: List of answers for the questionnaire, all answers in text form
-![image](https://github.com/user-attachments/assets/12d984e0-9417-484f-ad49-7d6e5bf1f1bf)
+
+
+![image](https://github.com/user-attachments/assets/81e416b0-4dbd-421c-8e57-2769ba7b13b7)
 
 ***
 
