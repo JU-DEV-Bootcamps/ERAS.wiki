@@ -4,12 +4,13 @@ _Authorization: Add header "x-apikey" with Api key_
 
 ## Evaluations 
 ### Get all evaluations: 
-This endpoint returns all the evaluations related to the API key. (Even if there are several surveys, it returns all the evaluations together) 
+This endpoint returns all the evaluations related to the API key. (Even if there are several surveys, all the evaluations are returned together). If we send Evaluation_id this only retrieves an evaluation 
 * Requieres header with API key
 * GET https://staging.cosmic-latte.com/api/1.0/evaluations
 * GET https://staging.cosmic-latte.com/api/1.0/evaluations?$filter=parent eq 'evaluationSets:**ID_Questionnaire**'
 * GET https://staging.cosmic-latte.com/api/1.0/evaluations?$filter=name eq "**NOMBRE_DE_CUESTIONARIO**" => It cant have slash "/"
 * GET https://staging.cosmic-latte.com/api/1.0/evaluations?$filter=contains(name, 'Encuesta de carac') => It cant have slash "/"
+* GET https://staging.cosmic-latte.com/api/1.0/evaluations/**:Evaluation_id**
 * Response: List with evaluations
 
 ![image](https://github.com/user-attachments/assets/69eb4c5b-aa8c-43c4-8f8f-2bcb1bd6a1ed)
@@ -21,10 +22,11 @@ This endpoint returns all the evaluations related to the API key. (Even if there
 ### Get results of an evaluation by its ID (sent in the body)
 POST: https://staging.cosmic-latte.com/api/1.0/evaluations/exec/evaluationAnswers 
 * Requires header with API key
-* Requires body with: **{ "@data": {  "_id": "ID_EVALUACION" } }**
+* Requires body with: **{ "@data": {  "_id": "Evaluation_id" } }**
 * Response: Details of an evaluation
 
-![image](https://github.com/user-attachments/assets/0903a483-a1f5-464a-a780-fad56bea1dc5)
+
+![image](https://github.com/user-attachments/assets/81e416b0-4dbd-421c-8e57-2769ba7b13b7)
 
 
 ***
