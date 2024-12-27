@@ -35,6 +35,14 @@ Karma is a test runner for JavaScript, commonly used in Angular applications to 
 - Continuous Integration (CI): Karma integrates well with CI tools like Jenkins, Travis CI, or CircleCI, running tests on every code change to ensure your application is bug-free.
 
 ### (Back-end) xUnit
+xUnit is a  open-source unit testing framework for .NET applications, designed to improve upon earlier frameworks like NUnit and MSTest. It provides a lightweight, extensible, and developer-friendly way to write and run automated tests in C#.
+
+#### Key Features of xUnit
+- Code-First Approach: Encourages writing clean and readable test code with attributes like [Fact] for individual tests and [Theory] for parameterized tests.
+- Dependency Injection Support: Integrates natively with dependency injection, making it easy to manage test dependencies.
+- Parallel Test Execution: Runs tests in parallel by default, improving performance for large test suites.
+- Flexible Assertions: Offers a rich set of assertion methods to validate test conditions.
+- Integration-Friendly: Compatible with .NET CLI and IDEs like Visual Studio, making it easy to integrate into CI/CD pipelines.
 
 ### Conclusion
 (Mauro) For API Testing, we'll use Postman, given we already count with a JSON file, providing us with cosmic latte endpoints.
