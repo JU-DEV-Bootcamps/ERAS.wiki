@@ -36,7 +36,8 @@ POST: https://staging.cosmic-latte.com/api/1.0/evaluationSets/exec/evaluationsAn
 * Response: List of answers for the questionnaire, all answers in text form
 
 
-![image](https://github.com/user-attachments/assets/81e416b0-4dbd-421c-8e57-2769ba7b13b7)
+![image](https://github.com/user-attachments/assets/f543fb37-4806-484c-be59-0f2f83d0a95b)
+
 
 ***
 
