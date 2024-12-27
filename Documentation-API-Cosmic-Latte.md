@@ -1,4 +1,4 @@
-# Endpoints to obtain survey information
+# Endpoints list to obtain survey information
 
 _Authorization: Add header "x-apikey" with Api key_
 
@@ -57,7 +57,7 @@ POST: https://staging.cosmic-latte.com/api/1.0/evaluations/exec/evaluationDetail
 
 # Endpoints to obtain survey information
 
-Steps:
+# Steps:
 1. Get questionnaire ID (endpoint api/1.0/evaluations, filter by name)
 2. In the response, in any of the evaluations, there is a property called “parent” that contains a value with the questionnaire id:
  _"parent": "evaluationSets:ahdcosdMBR8aFsM9D"_
