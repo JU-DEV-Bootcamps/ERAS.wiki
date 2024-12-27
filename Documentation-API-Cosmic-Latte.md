@@ -29,13 +29,23 @@ POST: https://staging.cosmic-latte.com/api/1.0/evaluations/exec/evaluationAnswer
 
 ***
 
-
 ### Get results of a set of evaluations by its ID of questionnaire (This value is in the field "evaluationSets:**ID_Questionnaire**")
 POST: https://staging.cosmic-latte.com/api/1.0/evaluationSets/exec/evaluationsAnswers
 * Requires header with API key
 * Requires body with: **{ "@data": {  "_id": "ID_Questionnaire" } }**
 * Response: List of answers for the questionnaire, all answers in text form
 ![image](https://github.com/user-attachments/assets/12d984e0-9417-484f-ad49-7d6e5bf1f1bf)
+
+***
+
+### Get evaluation details by the ID 
+POST: https://staging.cosmic-latte.com/api/1.0/evaluations/exec/evaluationDetails
+* Requires header with API key
+* Requires body with: **{ "@data": {  "_id": "Evaluation_id" } }**
+* Response: List of questions and answers
+
+![image](https://github.com/user-attachments/assets/ece61586-9326-44b6-9691-be05df9e6803)
+
 
 ***
 
