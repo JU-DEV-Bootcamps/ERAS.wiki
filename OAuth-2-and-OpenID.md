@@ -29,5 +29,25 @@ OAuth defines four grant types: authorization code, implicit, resource owner pas
 # OpenID Connect
 OpenID Connect or OIDC is an identity protocol that utiizes the authroization and authentication mechanisms of OAuth 2.0. You can use OIDC to enable single sign-on (SSO) between your OAuth-enabled applications by using a security token called ID token.
 
-## How Does OpenID Connect Fit with OAuth 2?
+## OIDC Flows
+The choice of OpenID Connect flow depends on the type of application and its security requirements. There are three common flows:
+
+- Implicit Flow: In this flow, commonly used by SPAs, tokens are returned directly to the RP in a redirect URI.
+- Authorization Code Flow: This flow is more secure than implicit, as tokens are not returned directly. For native/mobile apps and SPA, security may be enhanced by using `Proof Key for Code Exchange`.
+- Hybrid Flow: Combining Implicit and Authorization Code flows, here, the ID Token is returned directly to the RP, but the access token is not. Instead, an authorization code is returned that is exchanged for an access token.
+
+![image](https://github.com/user-attachments/assets/7340bd6f-1ec4-41ce-b23b-7e4dd007224c)
+
+
+## How Does OpenID Connect Fit with OAuth 2.0?
 OIDC utilizes OAuth 2.0 as an underlying protocol. The principal extensions are a special scope value ("openid"), the use of an extra token (the ID Token, which encapsulates the identify claims in JSON format), and the emphasis on authentication rather than authorization. Also, in OIDC, the term "flow" is used in place of OAuth2 "grant".
+
+## OIDC vs. OAuth 2.0
+OIDC was built on top of OAuth 2.0 to add authentication. The OAuth 2.0 protocol was developed first and then OIDC was added to enhance its capabilities. The difference between the two is that OAuth 2.0 provides authorization, while OIDC provides authentication. OAuth 2.0 is what allows sers to gain access to a replying party, using their account with an OpenID provider, and OIDC is what allos the OpenID provider to pass along a user profile to the relying party. OIDC also allows organizations to offer their users single sign-on.
+
+## Resources
+
+- [OAuth 2.0](https://auth0.com/intro-to-iam/what-is-oauth-2)
+- [OpenID Connect](https://auth0.com/intro-to-iam/what-is-openid-connect-oidc)
+- [What is OIDC? - Microsoft](https://www.microsoft.com/en-us/security/business/security-101/what-is-openid-connect-oidc?msockid=015c63c80af967ef29a171150b40665f)
+
