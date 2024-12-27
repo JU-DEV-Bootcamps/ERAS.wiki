@@ -61,6 +61,6 @@ You have to remove the “evaluationSets:” part and the rest will be the id
 * the first array brings the ids of the evaluations made by users that correspond to that questionnaire.
 * The first 10 arrays are information about schedules, start, end and other details
 * After the tenth array, the array of responses to each question in the form begins. Contains the textual response
-
+4. Obtain questions: request to endpoint evaluations/exec/evaluationDetails (by any evaluation id) and this retrieve questions in text form and position to be mapped
 
 
