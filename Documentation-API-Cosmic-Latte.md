@@ -44,7 +44,8 @@ POST: https://staging.cosmic-latte.com/api/1.0/evaluations/exec/evaluationDetail
 * Requires body with: **{ "@data": {  "_id": "Evaluation_id" } }**
 * Response: List of questions and answers
 
-![image](https://github.com/user-attachments/assets/ece61586-9326-44b6-9691-be05df9e6803)
+![image](https://github.com/user-attachments/assets/b16b5866-e301-4c92-bdd9-4af6d3b730f9)
+
 
 
 ***
