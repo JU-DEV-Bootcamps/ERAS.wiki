@@ -27,6 +27,7 @@ OAuth defines four grant types: authorization code, implicit, resource owner pas
 ![image](https://github.com/user-attachments/assets/810e9bd3-e4e5-4588-8e37-cb93af5f24ba)
 
 # OpenID Connect
-OpenID Connect or OIDC is an identity protocol that utiizes the authroization and authentication mechanisms of OAuth 2.0. 
+OpenID Connect or OIDC is an identity protocol that utiizes the authroization and authentication mechanisms of OAuth 2.0. You can use OIDC to enable single sign-on (SSO) between your OAuth-enabled applications by using a security token called ID token.
+
 ## How Does OpenID Connect Fit with OAuth 2?
 OIDC utilizes OAuth 2.0 as an underlying protocol. The principal extensions are a special scope value ("openid"), the use of an extra token (the ID Token, which encapsulates the identify claims in JSON format), and the emphasis on authentication rather than authorization. Also, in OIDC, the term "flow" is used in place of OAuth2 "grant".
