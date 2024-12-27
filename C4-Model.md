@@ -4,7 +4,7 @@ The C4 model is a modern, structured approach to visualizing and documenting the
 ## Diagrams
 
 The C4 model consists of four hierarchical levels of diagrams:
-1. **Context Diagram**
+### 1. **Context Diagram**
 This diagram provides a high-level view of the software system, illustrating how it fits into its environment. It identifies the system's external entities (e.g., users, external systems) and the relationships between them.
 
 Example Elements:
@@ -12,7 +12,7 @@ Example Elements:
 - External systems
 - Primary user roles
 
-2. **Container Diagram**
+### 2. **Container Diagram**
 The container diagram breaks down the system into its major building blocks, called containers. A container can be a web application, mobile app, database, or any other deployable unit of software.
 
 Example Elements:
@@ -20,7 +20,7 @@ Example Elements:
 - APIs
 - Databases
 
-3. **Component Diagram**
+### 3. **Component Diagram**
 This diagram zooms into an individual container to show its internal components. Components are functional building blocks, such as classes, services, or modules.
 
 Example Elements:
@@ -28,7 +28,7 @@ Example Elements:
 - Controllers
 - Data access objects (DAOs)
 
-4. **Code Diagram (Optional)**
+### 4. **Code Diagram (Optional)**
 This is the most detailed level, providing a close-up view of the source code. It typically includes UML class diagrams or other low-level representations.
 
 Example Elements:
