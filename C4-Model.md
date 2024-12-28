@@ -54,3 +54,12 @@ Example Elements:
 - PlantUML: Allows textual definitions of C4 diagrams for integration into version control systems.
 - Draw.io: Versatile diagramming tool suitable for manual creation of C4 diagrams.
 - Lucidchart: Offers a user-friendly interface for diagramming with support for collaboration.
+
+# C4 Model Definition - ERAS
+The next diagrams are made to show the system architecture for ERAS project.
+
+## 1. Context Diagram
+<img src="https://github.com/user-attachments/assets/c9f315ae-3e86-4876-aa0a-2439790c5399" alt="image" width="600"/>
+
+## 2. Container Diagram
+<img src="https://github.com/user-attachments/assets/9aecd810-17ac-4e4b-81df-47537acac14f" alt="image" width="900"/>
