@@ -51,4 +51,5 @@ OIDC was built on top of OAuth 2.0 to add authentication. The OAuth 2.0 protocol
 - [OpenID Connect](https://auth0.com/intro-to-iam/what-is-openid-connect-oidc)
 - [What is OIDC? - Microsoft](https://www.microsoft.com/en-us/security/business/security-101/what-is-openid-connect-oidc?msockid=015c63c80af967ef29a171150b40665f)
 - [Angular SPA MSAL Sample](https://learn.microsoft.com/en-us/samples/azure-samples/ms-identity-ciam-javascript-tutorial/ms-identity-ciam-javascript-tutorial-2-call-api-angular/)
+- [How to authenticate .NET apps to Azure services using the Azure Identity library](https://learn.microsoft.com/en-us/dotnet/azure/sdk/authentication/?tabs=command-line)
 
