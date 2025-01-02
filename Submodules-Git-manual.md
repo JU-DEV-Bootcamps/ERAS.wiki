@@ -99,8 +99,13 @@ Then, commit the update:
 git add projB/projA
 git commit -m "projA submodule updated"
 ```
-## Update a submodule to the latest commit -Simplified version
+## (PUSH) Update a submodule to the latest commit -Simplified version
 Since git 1.8, we can use:
 ```bash
 git submodule update --remote --merge
+```
+## (PULL) Update local for latest tips (PULL) a submodule to the latest commit -Simplified version
+Since git 1.8, we can use:
+```bash
+git submodule update --recursive --remote
 ```
