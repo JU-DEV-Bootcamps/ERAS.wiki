@@ -49,28 +49,112 @@ import { Component } from '@angular/core';
 import { NgApexchartsModule } from 'ng-apexcharts';
 
 @Component({
+  selector: 'app-root',
   standalone: true,
   imports: [NgApexchartsModule],
   template: `
-    <apx-chart
-      [series]="series"
-      [chart]="chartOptions"
-      [dataLabels]="dataLabels"
-      [title]="title">
-    </apx-chart>
-  `
+    <div style="text-align: center">
+      <apx-chart
+        [series]="chartOptions.series"
+        [chart]="chartOptions.chart"
+        [xaxis]="chartOptions.xaxis"
+        [yaxis]="chartOptions.yaxis"
+        [colors]="chartOptions.colors"
+        [plotOptions]="chartOptions.plotOptions"
+        [title]="chartOptions.title"
+      >
+      </apx-chart>
+    </div>
+  `,
+  styles: [],
 })
-export class HeatmapComponent {
-  chartOptions = {
-    type: 'heatmap',
-    height: 350
-  };
-  
-  dataLabels = {
-    enabled: true
-  };
+export class AppComponent {
+  public chartOptions: any;
+
+  constructor() {
+    this.chartOptions = {
+      series: [
+        {
+          name: 'Catastrophic',
+          data: [5, 4, 3, 2, 1],
+        },
+        {
+          name: 'Significant',
+          data: [4, 3, 3, 2, 1],
+        },
+        {
+          name: 'Moderate',
+          data: [3, 3, 2, 2, 1],
+        },
+        {
+          name: 'Low',
+          data: [2, 2, 2, 1, 1],
+        },
+        {
+          name: 'Negligible',
+          data: [1, 1, 1, 1, 1],
+        },
+      ],
+      chart: {
+        type: 'heatmap',
+        height: 500,
+        width: 800,
+      },
+      title: {
+        text: 'Risk Heatmap',
+      },
+      xaxis: {
+        categories: [
+          'Improbable',
+          'Remote',
+          'Occasional',
+          'Probable',
+          'Frequent',
+        ],
+      },
+      yaxis: {
+        categories: [
+          'Catastrophic',
+          'Significant',
+          'Moderate',
+          'Low',
+          'Negligible',
+        ],
+      },
+      colors: ['#FF0000', '#FFA500', '#FFFF00', '#90EE90', '#008000'],
+      plotOptions: {
+        heatmap: {
+          distributed: true,
+          colorScale: {
+            ranges: [
+              { from: 1, to: 1.5, color: '#008000', name: 'Low Risk' },
+              { from: 1.6, to: 2.5, color: '#90EE90', name: 'Low-Medium Risk' },
+              { from: 2.6, to: 3.5, color: '#FFFF00', name: 'Medium Risk' },
+              {
+                from: 3.6,
+                to: 4.5,
+                color: '#FFA500',
+                name: 'Medium-High Risk',
+              },
+              { from: 4.6, to: 5, color: '#FF0000', name: 'High Risk' },
+            ],
+          },
+          dataLabels: {
+            enabled: true,
+            style: {
+              fontSize: '12px',
+            },
+          },
+        },
+      },
+    };
+  }
 }
 ```
+
+## Preview
+![Screenshot 2025-01-06 at 12 00 32 PM](https://github.com/user-attachments/assets/5f55fdcc-73ff-4e35-b5da-d40f05d3ac5e)
+
 
 ### Documentation Resources
 - Official Documentation: https://apexcharts.com/docs/angular-charts/
