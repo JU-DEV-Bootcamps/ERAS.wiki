@@ -12,6 +12,11 @@
 **Google cloud OAuth 2.0**
 * email: eras.user.main.25@gmail.com
 * pass: P4ssw0rd@# 
+* service: [Google Cloud - Console](https://console.cloud.google.com/apis/credentials?project=eras-project-447118)
+* client id: 
+  ``` bash
+   53844688716-ci47qeven9qqfkff2nhfd6d312k6pmdl.apps.googleusercontent.com
+  ```
 
 **Test users**
 * eras.user.main.25@gmail.com
