@@ -28,16 +28,35 @@ For information about different technologies considered and the reasoning behind
 * Container: [Docker](https://www.docker.com/)
 * CI/CD: ???
 * CI/CD Libraries: Husky???
+* Cloud image container: Docker Hub
 
 
 ## Branching strategy = Feature Branching + Release Branching (on demand)
 The Feature Branching Strategy allows developers to work on new features or bug fixes in isolated branches within submodules. This approach helps maintain a stable main branch while enabling parallel development.
 Steps to Implement Feature Branching in Submodules
+
 ### Name branching
 prefix = release|feature|ci|docs|bugfix|refactor|chore|style
+
 storyNumber = "ERAS-BE #13".specialTrim() // "BE13"
-stroyTitle = verb + object // "importcosmic"
+
+storyTitle = verb + object // "importcosmic"
 `${prefix}/${storyNumber}/${stroyTitle}`
+
+
+
+## Versioning Strategy
+<NAME_IMG>:<SEM_VER>-<SHORT_SHA>-<ENV_TAG>
+
+Being:
+* <NAME_IMG>: Image name. Eg: ERAS-FE
+* <SEM_VER>: Semantic version: <MAJOR>.<MINOR>.<PATCH>. Eg: 0.2.13
+* <ENV_TAG>: Special tag, indicating its environment. Eg: [dev | prod]
+* <SHORT_SHA>: Git's short commit SHA. Eg: 6220e0e
+
+Examples: 
+1. ERAS-FE:0.2.13-6220e0e-dev
+2. ERAS-BE:1.0.2-2342e1e-prod
 
 ## Story point assignment
 
