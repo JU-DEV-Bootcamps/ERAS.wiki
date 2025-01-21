@@ -8,6 +8,7 @@
 **Amazon EC2**
 * url: https://us-east-2.console.aws.amazon.com/ec2/home?
 * email: eras.ju.project@gmail.com
+* pass: J4l4Un1v3rs1ty@#
 
 **Google cloud OAuth 2.0**
 * email: eras.user.main.25@gmail.com
