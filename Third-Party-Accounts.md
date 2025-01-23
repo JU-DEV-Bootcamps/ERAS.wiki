@@ -18,8 +18,13 @@
   ``` bash
    53844688716-ci47qeven9qqfkff2nhfd6d312k6pmdl.apps.googleusercontent.com
   ```
-
 **Test users**
 * eras.user.main.25@gmail.com
+
+
+**Docker Hub**
+* user: eras.ju.project@gmail.com
+* password: P4ssw0rd@#
+* pat: dckr_pat_fT93a3DW0OMtBwFwHaApuxxh9r8
 
 
