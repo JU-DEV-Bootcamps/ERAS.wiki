@@ -1,3 +1,7 @@
+## JSON Realm configuration:
+[realm-export.json](https://github.com/user-attachments/files/18521077/realm-export.json)
+
+## Import steps
 In order to configure keycloak server with all the secrets, identity providers and clients Keycloak has an import feature to make this process seamless.
 
 All you need to do is create a REALM with the name 'ERAS':
@@ -10,8 +14,6 @@ All you need to do is create a REALM with the name 'ERAS':
 And select the realm json file provided here.
 
 ![image](https://github.com/user-attachments/assets/f5364eb6-1164-4688-8bf3-c60760e43399)
-
-[realm-export.json](https://github.com/user-attachments/files/18521077/realm-export.json)
 
 In the case you already have the REALM created and want to update or go back to the initial configuration (only an admin and a general client with their respective roles). 
 You can go to the REALM settings in the left menu:
