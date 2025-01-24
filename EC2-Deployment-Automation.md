@@ -59,10 +59,62 @@ http://<Public IP of the Instance>/
 ```
 
 ## Configute Github Actions for Automation
+To have Github Actions working we have to add a deploy.yml file in the repository, the deploy file has to look similar to this:
+```name: Deploy to EC2
 
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Set up SSH
+      uses: webfactory/ssh-agent@v0.5.3
+      with:
+        ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
+
+    - name: Deploy to EC2
+      run: |
+        ssh -o StrictHostKeyChecking=no ec2-user@<IP_PUBLIC_EC2> << 'EOF'
+        cd /ruta/a/tu/repositorio
+        git pull origin main
+        docker-compose down
+        docker-compose up -d --build
+        EOF
+```
+Important Details:
+- secrets.EC2_SSH_KEY:
+  * Add the SSH key as secret to the repository
+    * Settings > Secrets and variables > Actions
+    * Create New Repository Secret
+    * Name the secret as EC2_SSH_KEY
+- IP_PUBLIC_EC2
+  * Replace this with the public IP of the Instance
 
 
 ## Configure Docker Compose
+In the project folder of the EC2 Instance create a docker-compose.yml file:
+``` 
+version: '3.8'
+services:
+  api:
+    build:
+      context: .
+    ports:
+      - "80:3000"
+    restart: always
+```
 
-
-## Make the project visible through EC2
+## Test the Configuration Done
+- Make a commit and push it to the main branch
+- Github Actions will execute the workflow:
+  - It will clone the updated repository
+  - Will run git pull in EC2 to get the last changes
+  - Will restart and build the docker containers
