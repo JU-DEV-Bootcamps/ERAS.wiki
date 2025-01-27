@@ -1,5 +1,5 @@
 <details>
-<summary>Research and Agreements</summary>  
+<summary><h2>Research and Agreements</h2></summary>  
 
 * Agreements
   * [Database Selection](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Database-Design) 
@@ -25,7 +25,7 @@
 </details>
 
 <details>
-  <summary>Architecture</summary>  
+  <summary><h2>Architecture<h2></summary>  
 
   * [Architecture-C4 Model](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/C4-Model)
     * [Database Selection](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Database-Design) 
@@ -40,6 +40,10 @@
     * [Git Submodules Push and Pull](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Submodules-Git-manual)
 </details>
 
-  * [External Services](https://github.com/JU-DEV-Bootcamps/ERAS/wiki)
-    * [Cosmic Latte API](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Documentation-API-Cosmic-Latte)
-  * [3rd Party Accounts](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Third-Party-Accounts)
+<details>
+  <summary><h2>External Services<h2></summary>  
+
+  * [Cosmic Latte API](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Documentation-API-Cosmic-Latte)
+</details>
+
+  ## * [3rd Party Accounts](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Third-Party-Accounts)
