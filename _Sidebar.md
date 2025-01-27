@@ -23,7 +23,6 @@
     * [](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/)
     * [Hexagonal and Onion Architecture](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Hexagonal-and-Onion-Architecture)
 </details>
-
 <details>
   <summary><h2>Architecture<h2></summary>  
 
@@ -39,7 +38,6 @@
     * [Google Authentication - Deprecated](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Keycloak-and-google-authentication)
     * [Git Submodules Push and Pull](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Submodules-Git-manual)
 </details>
-
 <details>
   <summary><h2>External Services<h2></summary>  
 
