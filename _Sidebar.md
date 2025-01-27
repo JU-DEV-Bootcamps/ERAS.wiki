@@ -1,27 +1,31 @@
-  * [Home](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/github-wiki-sidebar/wiki/Home)
-  * [Aggrements](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Agreements)
-    * [Database Selection](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Database-Design) 
-    * [Branching Strategy](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Branching-strategy)
-    * [Code Review Checklist](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Code-Review-Checklist)
-    * [Monorepo vs Submodules](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Monorepo-vs-Submodules:-Linking-Frontend-and-Backend-Repositories)
-    * [OAuth-2 and OpenID](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/OAuth-2-and-OpenID)
-    * [Sprint Planning Views](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Sprint-Planning-views)
-    * [Story Points in Agile Project Planning](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Story-Points-in-Agile-Project-Planning)
-    * [Tool Proposals](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Tool-researchs-and-proposals)
+<details>
+<summary>Research and Agreements</summary>  
 
-    * Frontend - Angular 19
-      * [Project Folder Structure](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Angular-Project-Folder-Structure)
-      * [State Management](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Angular-State-Management)
-      * [Best Practices](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Best-Practices-Angular)
-      * [Chart Library](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/)
-      * [Chart Library - ApexCharts](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Chart-Library-Documentation)
+* Agreements
+  * [Database Selection](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Database-Design) 
+  * [Branching Strategy](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Branching-strategy)
+  * [Code Review Checklist](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Code-Review-Checklist)
+  * [Monorepo vs Submodules](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Monorepo-vs-Submodules:-Linking-Frontend-and-Backend-Repositories)
+  * [OAuth-2 and OpenID](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/OAuth-2-and-OpenID)
+  * [Sprint Planning Views](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Sprint-Planning-views)
+  * [Story Points in Agile Project Planning](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Story-Points-in-Agile-Project-Planning)
+  * [Tool Proposals](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Tool-researchs-and-proposals)
+  * Frontend - Angular 19
+    * [Project Folder Structure](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Angular-Project-Folder-Structure)
+    * [State Management](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Angular-State-Management)
+    * [Best Practices](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Best-Practices-Angular)
+    * [Chart Library](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/)
+    * [Chart Library - ApexCharts](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Chart-Library-Documentation)
+  * Backend - ASP .NET8
+    * [API Auth2 Flow](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Api-authentication-flow)
+    * [Best Practices](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Best-Practices-for-C%23-Development)
+    * [Entity Framework](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Entity-Framework-Core,-approaches-and-deployment-flow)
+    * [](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/)
+    * [Hexagonal and Onion Architecture](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Hexagonal-and-Onion-Architecture)
+</details>
 
-    * Backend - ASP .NET8
-      * [API Auth2 Flow](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Api-authentication-flow)
-      * [Best Practices](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Best-Practices-for-C%23-Development)
-      * [Entity Framework](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Entity-Framework-Core,-approaches-and-deployment-flow)
-      * [](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/)
-      * [Hexagonal and Onion Architecture](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Hexagonal-and-Onion-Architecture)
+<details>
+  <summary>Architecture</summary>  
 
   * [Architecture-C4 Model](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/C4-Model)
     * [Database Selection](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Database-Design) 
@@ -34,6 +38,8 @@
     * [Import Realm to Keycloak](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Import-realm-ERAS-to-keycloak-server)
     * [Google Authentication - Deprecated](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Keycloak-and-google-authentication)
     * [Git Submodules Push and Pull](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Submodules-Git-manual)
+</details>
+
   * [External Services](https://github.com/JU-DEV-Bootcamps/ERAS/wiki)
     * [Cosmic Latte API](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Documentation-API-Cosmic-Latte)
   * [3rd Party Accounts](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Third-Party-Accounts)
