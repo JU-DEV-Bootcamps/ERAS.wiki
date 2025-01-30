@@ -29,6 +29,13 @@ To generate a self-signed certificate for a local development environment, run t
 ```bash
 openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes
 ```
+
+Convierte los archivos .pem a .pfx:
+
+```bash
+openssl pkcs12 -export -out certificate.pfx -inkey key.pem -in cert.pem
+```
+
 ## Configure SSL in .NET
 
 ### Using Kestrel (ASP.NET Core)
