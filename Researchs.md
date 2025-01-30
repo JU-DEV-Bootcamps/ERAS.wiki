@@ -157,7 +157,8 @@ server {
     server_name localhost;
     return 301 https://$host$request_uri;
 }
-
+```
+```json
 server {
     listen 443 ssl;
     listen [::]:443 ssl;
