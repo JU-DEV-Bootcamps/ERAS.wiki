@@ -10,6 +10,10 @@
 * url: https://us-east-2.console.aws.amazon.com/ec2/home?
 * email: eras.ju.project@gmail.com
 * pass: J4l4Un1v3rs1ty@#
+* MFA:
+
+![QR-ERAS](https://github.com/user-attachments/assets/a354fd49-888a-4312-8608-706e80a138b7)
+
 
 **Google cloud OAuth 2.0**
 * email: eras.user.main.25@gmail.com
