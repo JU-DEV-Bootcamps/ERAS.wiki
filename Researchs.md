@@ -91,3 +91,104 @@ app.UseHsts();
 ## Conclusion
 
 Following these steps ensures secure communication between backend services and clients. Proper SSL configuration in .NET helps prevent security breaches and ensures compliance with best security practices.
+
+
+# Frontend
+
+## Modify angular.json to Set baseHref
+
+```bash
+"options": {
+    "outputPath": "dist/eras-fe",
+    "index": "src/index.html",
+    "baseHref": "/"
+}
+```
+## Check the environments resources must be with https
+
+```json
+"options": {
+    "outputPath": "dist/eras-fe",
+    "index": "src/index.html",
+    "baseHref": "/"
+}
+```
+
+## Create new Dockerfile in ERAS-FE
+
+```bash
+FROM nginx:alpine
+
+COPY ssl/nginx.crt /etc/nginx/ssl/nginx.crt
+COPY ssl/nginx.key /etc/nginx/ssl/nginx.key
+
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+COPY --from=build /app/dist/eras-fe /usr/share/nginx/html
+
+# Expose ports
+EXPOSE 80
+EXPOSE 443
+```
+## Add new service in docker-compose.yml
+
+```bash
+nginx:
+    build:
+      context: ./ERAS-FE
+      dockerfile: Dockerfile.nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ssl_certs:/etc/nginx/ssl
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - eras_network
+```
+
+## Create a nginx.conf in root path of FE
+```json
+server {
+    listen 80;
+    listen [::]:80;
+    server_name localhost;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    
+    ssl_certificate /etc/nginx/ssl/nginx.crt;
+    ssl_certificate_key /etc/nginx/ssl/nginx.key;
+    
+    root /usr/share/nginx/html;
+    index index.html;
+    
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+```
+
+# EC2
+## Install openssl in the VM
+```bash
+sudo apt openssl
+```
+## Generate certificade
+- Create a ssl certificade using openssl
+
+```bash
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout selfsigned.key -out selfsigned.crt
+```
+
+- Move the files.
+
+```bash
+sudo mkdir -p /etc/nginx/ssl
+sudo mv selfsigned.* /etc/nginx/ssl/
+```
