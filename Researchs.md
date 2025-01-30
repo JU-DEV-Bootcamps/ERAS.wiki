@@ -150,7 +150,7 @@ nginx:
 ```
 
 ## Create a nginx.conf in root path of FE
-```json
+```bash
 server {
     listen 80;
     listen [::]:80;
@@ -158,7 +158,7 @@ server {
     return 301 https://$host$request_uri;
 }
 ```
-```json
+```bash
 server {
     listen 443 ssl;
     listen [::]:443 ssl;
