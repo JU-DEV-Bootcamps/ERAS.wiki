@@ -121,7 +121,9 @@ services:
 
 
 ## Aditional option to run github self-hosted runner in the EC2 instance:
-
+The configuration needs to be downloaded configured and then run on the workflow file for each job as: 
+`runs-on: self-hosted`
+These steps are explained [here](https://github.com/JU-DEV-Bootcamps/ERAS/settings/actions/runners/new?arch=x64&os=linux)
 #### Using GitHub Actions with SSH
 - Pros:
 Simplicity: Setting up a GitHub Action to SSH into your EC2 instance is straightforward and requires minimal configuration. You can execute commands directly in your workflow without managing a persistent runner.
@@ -135,13 +137,13 @@ Limited Control: You may have less control over the execution environment since 
 Security Risks: Exposing SSH access can increase security risks if not managed properly.
 Using Self-Hosted Runners on EC2
 - Pros:
-Performance: Self-hosted runners can execute jobs faster since they run directly on the EC2 instance without the overhead of SSH.
-Customization: You have full control over the environment, allowing you to install specific software and configure settings tailored to your application’s needs[1](https://beyondscale.tech/self-hosted-runners-on-amazon-ec2)[3](https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners).
-Integration: Self-hosted runners can handle more complex workflows that require multiple steps or dependencies without needing to connect remotely each time.
+  - Performance: Self-hosted runners can execute jobs faster since they run directly on the EC2 instance without the overhead of SSH.
+  - Customization: You have full control over the environment, allowing you to install specific software and configure settings tailored to your application’s needs[1](https://beyondscale.tech/self-hosted-runners-on-amazon-ec2)[3](https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners).
+  - Integration: Self-hosted runners can handle more complex workflows that require multiple steps or dependencies without needing to connect remotely each time.
 - Cons:
-Maintenance Overhead: You must manage the self-hosted runner, including updates and security patches. This requires additional effort and expertise[2](https://www.arnica.io/blog/github-hosted-or-self-hosted-runners)[4](https://aws.amazon.com/blogs/devops/best-practices-working-with-self-hosted-github-action-runners-at-scale-on-aws/).
-Cost Management: While self-hosted runners are free in terms of GitHub Actions usage, you still incur costs for running the EC2 instance continuously, which may not be cost-effective for smaller projects[5](https://devopscube.com/reduce-github-actions-runner-cost/).
-Setup Complexity: Initial setup can be more complex as you need to configure the runner application and ensure it communicates properly with GitHub[3](https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners)[4](https://aws.amazon.com/blogs/devops/best-practices-working-with-self-hosted-github-action-runners-at-scale-on-aws/).
+  - Maintenance Overhead: You must manage the self-hosted runner, including updates and security patches. This requires additional effort and expertise[2](https://www.arnica.io/blog/github-hosted-or-self-hosted-runners)[4](https://aws.amazon.com/blogs/devops/best-practices-working-with-self-hosted-github-action-runners-at-scale-on-aws/).
+  - Cost Management: While self-hosted runners are free in terms of GitHub Actions usage, you still incur costs for running the EC2 instance continuously, which may not be cost-effective for smaller projects[5](https://devopscube.com/reduce-github-actions-runner-cost/).
+  - Setup Complexity: Initial setup can be more complex as you need to configure the runner application and ensure it communicates properly with GitHub[3](https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners)[4](https://aws.amazon.com/blogs/devops/best-practices-working-with-self-hosted-github-action-runners-at-scale-on-aws/).
 ### Conclusion
 The decision between using a GitHub Action with SSH or a self-hosted runner depends on your specific needs:
 For simplicity and minimal management, using GitHub Actions with SSH might be more convenient, especially for smaller projects or infrequent deployments.
