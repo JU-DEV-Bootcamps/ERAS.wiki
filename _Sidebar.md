@@ -2,7 +2,8 @@
 <summary><h2>Research and Agreements</h2></summary>  
 
 * Agreements
-  * [Database Selection](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Database-Design) 
+  * [Database Selection](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Database-Design)
+  * [Database ERM] (https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Database-modeling-%E2%80%90-refactor)
   * [Branching Strategy](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Branching-strategy)
   * [Code Review Checklist](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Code-Review-Checklist)
   * [Monorepo vs Submodules](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Monorepo-vs-Submodules:-Linking-Frontend-and-Backend-Repositories)
