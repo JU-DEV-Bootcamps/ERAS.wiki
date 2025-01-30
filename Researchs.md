@@ -65,14 +65,34 @@ app.Run();
 
 ### Usando IIS
 
-Abra IIS Manager
+- Abra IIS Manager
 
-Seleccione su sitio y haga clic en Bindings
+- Seleccione su sitio y haga clic en Bindings
 
-Agregue una nueva vinculación para https y seleccione su certificado SSL
+- Agregue una nueva vinculación para https y seleccione su certificado SSL
 
-Asegúrese de que el sitio sea accesible a través de https://yourdomain.com
+- Asegúrese de que el sitio sea accesible a través de https://yourdomain.com
 
 ## Forzar el Uso de HTTPS
 
-Redirigir HTTP a HTTPS usando middleware:
+- Redirigir HTTP a HTTPS usando middleware:
+
+```bash
+app.UseHttpsRedirection();
+```
+- Usar HSTS (HTTP Strict Transport Security):
+```bash
+app.UseHsts();
+```
+
+## Pruebas y Validación
+
+- Utilizar SSL Labs Test ([SSL Labs](https://www.ssllabs.com/ssltest/)) para verificar la configuración SSL.
+
+- Comprobar la expiración del certificado y automatizar su renovación (por ejemplo, usando Certbot para Let's Encrypt).
+
+- Monitorear registros en busca de advertencias y errores de seguridad.
+
+## Conclusión
+
+Seguir estos pasos garantiza una comunicación segura entre los servicios del backend y los clientes. Una configuración SSL adecuada en .NET ayuda a prevenir brechas de seguridad y asegura el cumplimiento de las mejores prácticas en seguridad.
