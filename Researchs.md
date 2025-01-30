@@ -33,7 +33,7 @@ openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -node
 
 ### Usando Kestrel (ASP.NET Core)
 
-1. Modifique el archivo `appsettings.json` para configurar el servidor Kestrel:
+Modifique el archivo `appsettings.json` para configurar el servidor Kestrel:
 
 ```json
 "Kestrel": {
@@ -47,3 +47,31 @@ openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -node
     }
   }
 }
+
+Luego, actualice Program.cs:
+```json
+var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenAnyIP(5001, listenOptions =>
+    {
+        listenOptions.UseHttps("path/to/certificate.pfx", "your_password");
+    });
+});
+var app = builder.Build();
+app.Run();
+
+
+### Usando IIS
+
+Abra IIS Manager
+
+Seleccione su sitio y haga clic en Bindings
+
+Agregue una nueva vinculación para https y seleccione su certificado SSL
+
+Asegúrese de que el sitio sea accesible a través de https://yourdomain.com
+
+## Forzar el Uso de HTTPS
+
+Redirigir HTTP a HTTPS usando middleware:
