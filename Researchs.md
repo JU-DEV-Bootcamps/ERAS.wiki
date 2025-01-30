@@ -28,6 +28,7 @@ Para generar un certificado autofirmado para un entorno local de desarrollo, eje
 
 ```bash
 openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes
+```bash
 
 ## Configurar SSL en .NET
 ### Usando Kestrel (ASP.NET Core)
