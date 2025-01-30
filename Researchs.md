@@ -1,39 +1,39 @@
-# Informe de Configuración SSL en el Backend
+# SSL Configuration Report for the Backend
 
-## Introducción
+## Introduction
 
-Para garantizar una comunicación segura entre los servicios del backend y los clientes, es esencial configurar SSL (Secure Sockets Layer). Este documento describe los pasos necesarios para implementar SSL en servicios backend en un entorno .NET.
+To ensure secure communication between backend services and clients, it is essential to configure SSL (Secure Sockets Layer). This document outlines the necessary steps to implement SSL in backend services in a .NET environment.
 
-## Pasos para la Configuración de SSL
+## Steps for SSL Configuration
 
-### Identificar el Servidor Web
+### Identify the Web Server
 
-Antes de proceder con la configuración de SSL, determine qué servidor web está utilizando el backend:
+Before proceeding with SSL configuration, determine which web server the backend is using:
 
-- **Kestrel** (servidor incorporado en ASP.NET Core)
+- **Kestrel** (built-in server in ASP.NET Core)
 - **IIS** (Internet Information Services)
-- **Nginx o Apache** (actuando como proxy inverso para aplicaciones .NET)
+- **Nginx or Apache** (acting as a reverse proxy for .NET applications)
 
-### Obtener un Certificado SSL
+### Obtain an SSL Certificate
 
-Existen varias formas de obtener un certificado SSL:
+There are several ways to obtain an SSL certificate:
 
-- **Certificado autofirmado** (para desarrollo y pruebas locales)
-- **Let's Encrypt** (certificado SSL gratuito y automatizado para producción)
-- **Certificados SSL de pago** (de una Autoridad Certificadora como DigiCert, GoDaddy, etc.)
+- **Self-signed certificate** (for development and local testing)
+- **Let's Encrypt** (free and automated SSL certificate for production)
+- **Paid SSL certificates** (from a Certificate Authority like DigiCert, GoDaddy, etc.)
 
-### Generar un Certificado Autofirmado (Para Desarrollo Local)
+### Generate a Self-Signed Certificate (For Local Development)
 
-Para generar un certificado autofirmado para un entorno local de desarrollo, ejecute el siguiente comando con OpenSSL:
+To generate a self-signed certificate for a local development environment, run the following command using OpenSSL:
 
 ```bash
 openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes
 ```
-## Configurar SSL en .NET
+## Configure SSL in .NET
 
-### Usando Kestrel (ASP.NET Core)
+### Using Kestrel (ASP.NET Core)
 
-Modifique el archivo `appsettings.json` para configurar el servidor Kestrel:
+Modify the appsettings.json file to configure the Kestrel server:
 
 ```json
 "Kestrel": {
@@ -48,7 +48,7 @@ Modifique el archivo `appsettings.json` para configurar el servidor Kestrel:
   }
 }
 ```
-Luego, actualice Program.cs:
+Then, update Program.cs:
 
 ```bash
 var builder = WebApplication.CreateBuilder(args);
@@ -63,36 +63,31 @@ var app = builder.Build();
 app.Run();
 ```
 
-### Usando IIS
+### Using IIS
 
-- Abra IIS Manager
+- Open IIS Manager
+- Select your site and click on Bindings
+- Add a new binding for https and select your SSL certificate
+- Ensure that the site is accessible via https://yourdomain.com
 
-- Seleccione su sitio y haga clic en Bindings
+## Forcing the Use of HTTPS
 
-- Agregue una nueva vinculación para https y seleccione su certificado SSL
-
-- Asegúrese de que el sitio sea accesible a través de https://yourdomain.com
-
-## Forzar el Uso de HTTPS
-
-- Redirigir HTTP a HTTPS usando middleware:
+- Redirect HTTP to HTTPS using middleware:
 
 ```bash
 app.UseHttpsRedirection();
 ```
-- Usar HSTS (HTTP Strict Transport Security):
+- Use HSTS (HTTP Strict Transport Security):
 ```bash
 app.UseHsts();
 ```
 
-## Pruebas y Validación
+## Testing and Validation
 
-- Utilizar SSL Labs Test ([SSL Labs](https://www.ssllabs.com/ssltest/)) para verificar la configuración SSL.
+- Use the SSL Labs Test (SSL Labs) to verify the SSL configuration.
+- Check for certificate expiration and automate its renewal (e.g., using Certbot for Let's Encrypt).
+- Monitor logs for security warnings and errors.
 
-- Comprobar la expiración del certificado y automatizar su renovación (por ejemplo, usando Certbot para Let's Encrypt).
+## Conclusion
 
-- Monitorear registros en busca de advertencias y errores de seguridad.
-
-## Conclusión
-
-Seguir estos pasos garantiza una comunicación segura entre los servicios del backend y los clientes. Una configuración SSL adecuada en .NET ayuda a prevenir brechas de seguridad y asegura el cumplimiento de las mejores prácticas en seguridad.
+Following these steps ensures secure communication between backend services and clients. Proper SSL configuration in .NET helps prevent security breaches and ensures compliance with best security practices.
