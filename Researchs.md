@@ -47,7 +47,7 @@ Modifique el archivo `appsettings.json` para configurar el servidor Kestrel:
     }
   }
 }
-
+```
 Luego, actualice Program.cs:
 ```json
 var builder = WebApplication.CreateBuilder(args);
@@ -60,7 +60,7 @@ builder.WebHost.ConfigureKestrel(options =>
 });
 var app = builder.Build();
 app.Run();
-
+```
 
 ### Usando IIS
 
