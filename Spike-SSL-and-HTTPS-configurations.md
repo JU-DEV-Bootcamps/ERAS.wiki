@@ -1,29 +1,4 @@
 # EC2
-## Create a nginx.conf in a EC2's folder
-```bash
-server {
-    listen 80;
-    listen [::]:80;
-    server_name localhost;
-    return 301 https://$host$request_uri;
-}
-
-server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    
-    ssl_certificate /etc/nginx/ssl/nginx.crt;
-    ssl_certificate_key /etc/nginx/ssl/nginx.key;
-    
-    root /usr/share/nginx/html;
-    index index.html;
-    
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-}
-```
-
 
 ## Install openssl in the VM
 ```bash
@@ -73,6 +48,31 @@ openssl x509 -in domain.crt -outform der -out domain.der
 ## Convert From PEM to PKCS12
 ```bash
 openssl pkcs12 -inkey domain.key -in domain.crt -export -out domain.pfx
+```
+
+## Create a nginx.conf in a EC2's folder
+```bash
+server {
+    listen 80;
+    listen [::]:80;
+    server_name localhost;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    
+    ssl_certificate /etc/nginx/ssl/nginx.crt;
+    ssl_certificate_key /etc/nginx/ssl/nginx.key;
+    
+    root /usr/share/nginx/html;
+    index index.html;
+    
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
 ```
 
 
