@@ -8,7 +8,7 @@ sudo apt openssl
 - Create a ssl certificade using openssl
 
 ```bash
-openssl req -x509 -sha256 -days 3650 -newkey rsa:4096 -keyout rootCA.key -out rootCA.crt
+openssl req -x509 -sha256 -days 365 -newkey rsa:4096 -keyout rootCA.key -out rootCA.crt
 ```
 ## Create Config File (`san.cnf`) (optional)
 ```cnf
