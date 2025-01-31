@@ -108,28 +108,29 @@ Following these steps ensures secure communication between backend services and 
 "options": {
     "outputPath": "dist/eras-fe",
     "index": "src/index.html",
-    "baseHref": "/"
+    "baseHref": "/" // Add this line
 }
 ```
 ## Check the environments resources must be with https
 
-```json
-"options": {
-    "outputPath": "dist/eras-fe",
-    "index": "src/index.html",
-    "baseHref": "/"
-}
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: 'your-api-url', //must be with https
+  clientId: 'your-client-id-from-google-oauth',
+  keycloak: {
+    url: 'keycloak.server', ////must be with https
+    realm: 'ERAS-realm',
+    clientId: 'public-client'
+  }
+};
+
 ```
 
 ## Create new Dockerfile in ERAS-FE
 
 ```bash
 FROM nginx:alpine
-
-COPY ssl/nginx.crt /etc/nginx/ssl/nginx.crt
-COPY ssl/nginx.key /etc/nginx/ssl/nginx.key
-
-COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 COPY --from=build /app/dist/eras-fe /usr/share/nginx/html
 
@@ -148,7 +149,9 @@ nginx:
       - "80:80"
       - "443:443"
     volumes:
-      - ssl_certs:/etc/nginx/ssl
+      - /etc/ssl/certs/domain.crt:/etc/nginx/ssl/nginx.crt:ro
+      - /etc/ssl/certs/domain.key:/etc/nginx/ssl/nginx.key:ro
+      - /etc/nginx/conf.d/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - frontend
       - backend
@@ -156,7 +159,9 @@ nginx:
       - eras_network
 ```
 
-## Create a nginx.conf in root path of FE
+
+# EC2
+## Create a nginx.conf in a EC2's folder
 ```bash
 server {
     listen 80;
@@ -164,8 +169,7 @@ server {
     server_name localhost;
     return 301 https://$host$request_uri;
 }
-```
-```bash
+
 server {
     listen 443 ssl;
     listen [::]:443 ssl;
@@ -182,21 +186,54 @@ server {
 }
 ```
 
-# EC2
+
 ## Install openssl in the VM
 ```bash
 sudo apt openssl
 ```
-## Generate certificade
+## Generate CA Key & Certificate
 - Create a ssl certificade using openssl
 
 ```bash
 sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout selfsigned.key -out selfsigned.crt
 ```
+## Create Config File (`san.cnf`) (optional)
+```cnf
+[req]
+distinguished_name = req_distinguished_name
+req_extensions = v3_req
+prompt = no
 
-- Move the files.
+[req_distinguished_name]
+C = US
+ST = California
+L = San Francisco
+O = My Company
+CN = mydomain.com  # MUST match your domain
 
-```bash
-sudo mkdir -p /etc/nginx/ssl
-sudo mv selfsigned.* /etc/nginx/ssl/
+[v3_req]
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = mydomain.com    # Domain name
+IP.1 = 192.168.1.100    # Server IP
 ```
+## Generate SSL Certificate
+```bash
+# Create private key
+openssl genrsa -out domain.key 2048
+# Create CSR
+openssl req -new -key domain.key -out domain.csr -config san.cnf
+# Sign with CA
+openssl x509 -req -CA rootCA.crt -CAkey rootCA.key -in domain.csr -out domain.crt -days 365 -CAcreateserial -extensions v3_req -extfile san.cnf
+```
+## Convert From PEM to DER
+```bash
+openssl x509 -in domain.crt -outform der -out domain.der
+```
+
+## Convert From PEM to PKCS12
+```bash
+openssl pkcs12 -inkey domain.key -in domain.crt -export -out domain.pfx
+```
+
