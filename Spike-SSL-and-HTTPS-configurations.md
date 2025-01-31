@@ -160,9 +160,9 @@ dotnet dev-certs https --trust
 
 ### Step 2: Create a docker-compose.debug.yml File
 
-For Docker Compose to recognize and use the generated certificate, you need to create a docker-compose.debug.yml file in the root of your project.
+For Docker Compose to recognize and use the generated certificate, you need to create a docker-compose.yml file in the root of your project.
 
-1- Create the docker-compose.debug.yml file with the following content:
+1- Create the docker-compose.yml file with the following content:
 
 ```yaml
 version: '3.4'
