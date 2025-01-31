@@ -31,4 +31,15 @@ Select the file provided here and overwrite the current configurations:
 A detailed summary will be displayed and you are done.
 ![Screenshot 2025-01-23 091917](https://github.com/user-attachments/assets/05ac7ff5-d169-443e-a472-04786b2acb4d)
 
+# Update Google secret from console to enable Google auth provider
+As the import settings is a plain JSON. The secret encryption does not allow to retain the secret.
+you need to manually update it once your server with the ERAS realm created and configured with the JSON import.
+
+To do this go to the Google console and from APIs & Services retrieve the Keycloak service secret:
+![image](https://github.com/user-attachments/assets/2ecd54f1-0d94-4559-a7b7-0f6bcacbec65)
+
+Then, go to your keycloak server, enter the ERAS realm and click on "Identity Providers" on the bottom left menu. Select "google" provider and add the secret.
+![Screenshot 2025-01-31 172808](https://github.com/user-attachments/assets/5e1e5a29-4d30-4bba-afd3-785fc1f4700e)
+
+This should enable Google as an authentication and register method for ERAS application.
 
