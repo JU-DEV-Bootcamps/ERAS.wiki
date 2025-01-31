@@ -1,44 +1,130 @@
+# EC2
+## Create a nginx.conf in a EC2's folder
+```bash
+server {
+    listen 80;
+    listen [::]:80;
+    server_name localhost;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    
+    ssl_certificate /etc/nginx/ssl/nginx.crt;
+    ssl_certificate_key /etc/nginx/ssl/nginx.key;
+    
+    root /usr/share/nginx/html;
+    index index.html;
+    
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+```
+
+
+## Install openssl in the VM
+```bash
+sudo apt openssl
+```
+## Generate CA Key & Certificate
+- Create a ssl certificade using openssl
+
+```bash
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout selfsigned.key -out selfsigned.crt
+```
+## Create Config File (`san.cnf`) (optional)
+```cnf
+[req]
+distinguished_name = req_distinguished_name
+req_extensions = v3_req
+prompt = no
+
+[req_distinguished_name]
+C = US
+ST = California
+L = San Francisco
+O = My Company
+CN = mydomain.com  # MUST match your domain
+
+[v3_req]
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = mydomain.com    # Domain name
+IP.1 = 192.168.1.100    # Server IP
+```
+## Generate SSL Certificate
+```bash
+# Create private key
+openssl genrsa -out domain.key 2048
+# Create CSR
+openssl req -new -key domain.key -out domain.csr -config san.cnf
+# Sign with CA
+openssl x509 -req -CA rootCA.crt -CAkey rootCA.key -in domain.csr -out domain.crt -days 365 -CAcreateserial -extensions v3_req -extfile san.cnf
+```
+## Convert From PEM to DER
+```bash
+openssl x509 -in domain.crt -outform der -out domain.der
+```
+
+## Convert From PEM to PKCS12
+```bash
+openssl pkcs12 -inkey domain.key -in domain.crt -export -out domain.pfx
+```
+
+
 # SSL Configuration Report for the Backend
 
 ## Introduction
 
-To ensure secure communication between backend services and clients, it is essential to configure SSL (Secure Sockets Layer). This document outlines the necessary steps to implement SSL in backend services in a .NET environment.
+To enable HTTPS in your container, we need to generate an SSL/TLS certificate. In this case, we'll generate a self-signed certificate for development environments.
 
-## Steps for SSL Configuration
+### Step 1: Generate Development Certificates
+To enable HTTPS in your container, we need to generate an SSL/TLS certificate. In this case, we'll generate a self-signed certificate for development environments.
 
-### Identify the Web Server
-
-Before proceeding with SSL configuration, determine which web server the backend is using:
-
-- **Kestrel** (built-in server in ASP.NET Core)
-- **IIS** (Internet Information Services)
-- **Nginx or Apache** (acting as a reverse proxy for .NET applications)
-
-### Obtain an SSL Certificate
-
-There are several ways to obtain an SSL certificate:
-
-- **Self-signed certificate** (for development and local testing)
-- **Let's Encrypt** (free and automated SSL certificate for production)
-- **Paid SSL certificates** (from a Certificate Authority like DigiCert, GoDaddy, etc.)
-
-### Generate a Self-Signed Certificate (For Local Development)
-
-To generate a self-signed certificate for a local development environment, run the following command using OpenSSL:
+1- Open the terminal and run the following commands:
 
 ```bash
-openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes
+dotnet dev-certs https -ep ${HOME}/.aspnet/https/aspnetapp.pfx -p $CREDENTIAL_PLACEHOLDER$
+dotnet dev-certs https --trust
 ```
 
-Convert .pem files to .pfx:
+- **$CREDENTIAL_PLACEHOLDER$**: Replace this with a password for the certificate.
+- The first command generates the .pfx certificate file in the ~/.aspnet/https directory.
+- The second command trusts the generated certificate on your local machine.
 
-```bash
-openssl pkcs12 -export -out certificate.pfx -inkey key.pem -in cert.pem
+### Step 2: Create a docker-compose.debug.yml File
+
+For Docker Compose to recognize and use the generated certificate, you need to create a docker-compose.debug.yml file in the root of your project.
+
+1- Create the docker-compose.debug.yml file with the following content:
+
+```yaml
+version: '3.4'
+
+services:
+  webapp:
+    image: mcr.microsoft.com/dotnet/samples:aspnetapp
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=https://+:443;http://+:80
+      - KESTREL_CERTIFICATE_PASSWORD=password
+      - KESTREL_CERTIFICATE_PATH=/https/aspnetapp.pfx
+    volumes:
+      - ~/.aspnet/https:/https:ro
 ```
 
-## Configure SSL in .NET
+- **ASPNETCORE_Kestrel__Certificates__Default__Password=password: Replace this with the password you used to generate the certificate.**
+- **ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx: Specifies the location of the certificate file inside the container.**
+- **[Let's Encrypt](volumes: Maps the ~/.aspnet/https directory (where the certificate is stored) to /https inside the container, allowing the container to access the .pfx file.)**
 
-### Using Kestrel (ASP.NET Core)
+### Step 3 Using Kestrel (ASP.NET Core)
 
 Modify the appsettings.json file to configure the Kestrel server:
 
@@ -48,8 +134,8 @@ Modify the appsettings.json file to configure the Kestrel server:
     "Https": {
       "Url": "https://localhost:5001",
       "Certificate": {
-        "Path": "path/to/certificate.pfx",
-        "Password": "your_password"
+        "Path": "%KESTREL_CERTIFICATE_PATH%",
+        "Password": "%KESTREL_CERTIFICATE_PASSWORD%"
       }
     }
   }
@@ -59,13 +145,25 @@ Then, update Program.cs:
 
 ```bash
 var builder = WebApplication.CreateBuilder(args);
+
+var certPath = Environment.GetEnvironmentVariable("KESTREL_CERTIFICATE_PATH");
+var certPassword = Environment.GetEnvironmentVariable("KESTREL_CERTIFICATE_PASSWORD");
+
 builder.WebHost.ConfigureKestrel(options =>
 {
     options.ListenAnyIP(5001, listenOptions =>
     {
-        listenOptions.UseHttps("path/to/certificate.pfx", "your_password");
+        if (!string.IsNullOrEmpty(certPath) && !string.IsNullOrEmpty(certPassword))
+        {
+            listenOptions.UseHttps(certPath, certPassword);
+        }
+        else
+        {
+ 
+        }
     });
 });
+
 var app = builder.Build();
 app.Run();
 ```
@@ -160,80 +258,4 @@ nginx:
 ```
 
 
-# EC2
-## Create a nginx.conf in a EC2's folder
-```bash
-server {
-    listen 80;
-    listen [::]:80;
-    server_name localhost;
-    return 301 https://$host$request_uri;
-}
-
-server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    
-    ssl_certificate /etc/nginx/ssl/nginx.crt;
-    ssl_certificate_key /etc/nginx/ssl/nginx.key;
-    
-    root /usr/share/nginx/html;
-    index index.html;
-    
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-}
-```
-
-
-## Install openssl in the VM
-```bash
-sudo apt openssl
-```
-## Generate CA Key & Certificate
-- Create a ssl certificade using openssl
-
-```bash
-sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout selfsigned.key -out selfsigned.crt
-```
-## Create Config File (`san.cnf`) (optional)
-```cnf
-[req]
-distinguished_name = req_distinguished_name
-req_extensions = v3_req
-prompt = no
-
-[req_distinguished_name]
-C = US
-ST = California
-L = San Francisco
-O = My Company
-CN = mydomain.com  # MUST match your domain
-
-[v3_req]
-subjectAltName = @alt_names
-
-[alt_names]
-DNS.1 = mydomain.com    # Domain name
-IP.1 = 192.168.1.100    # Server IP
-```
-## Generate SSL Certificate
-```bash
-# Create private key
-openssl genrsa -out domain.key 2048
-# Create CSR
-openssl req -new -key domain.key -out domain.csr -config san.cnf
-# Sign with CA
-openssl x509 -req -CA rootCA.crt -CAkey rootCA.key -in domain.csr -out domain.crt -days 365 -CAcreateserial -extensions v3_req -extfile san.cnf
-```
-## Convert From PEM to DER
-```bash
-openssl x509 -in domain.crt -outform der -out domain.der
-```
-
-## Convert From PEM to PKCS12
-```bash
-openssl pkcs12 -inkey domain.key -in domain.crt -export -out domain.pfx
-```
 
