@@ -32,3 +32,6 @@ Pilots of aircraft that approach or depart the airport control area don’t comm
 
 The tower doesn’t need to control the whole flight. It exists only to enforce constraints in the terminal area because the number of involved actors there might be overwhelming to a pilot.
 
+### Mediator with c#
+
+https://youtu.be/5tyRwBWGjQk?si=hda8GL3n6U_WV3ir
