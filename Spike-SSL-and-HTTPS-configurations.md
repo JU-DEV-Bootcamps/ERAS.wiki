@@ -8,7 +8,7 @@ sudo apt openssl
 - Create a ssl certificade using openssl
 
 ```bash
-openssl req -x509 -sha256 -days 365 -newkey rsa:4096 -keyout rootCA.key -out rootCA.crt
+openssl req -x509 -sha256 -days 365 -newkey rsa:4096 -keyout rootCA.key -out rootCA.crt -config san.cnf
 ```
 ## Create Config File (`san.cnf`) (optional)
 ```cnf
@@ -38,18 +38,23 @@ openssl genrsa -out domain.key 2048
 # Create CSR
 openssl req -new -key domain.key -out domain.csr -config san.cnf
 # Sign with CA
-openssl x509 -req -CA rootCA.crt -CAkey rootCA.key -in domain.csr -out domain.crt -days 365 -CAcreateserial -extensions v3_req -extfile san.cnf
+openssl x509 -req -CA rootCA.crt -CAkey rootCA.key -in eras.csr -out eras.crt -days 365 -CAcreateserial -extensions v3_req -extfile san.cnf
 ```
 ## Convert From PEM to DER
 ```bash
-openssl x509 -in domain.crt -outform der -out domain.der
+openssl x509 -in eras.crt -outform der -out eras.der
 ```
 
 ## Convert From PEM to PKCS12
 ```bash
-openssl pkcs12 -inkey domain.key -in domain.crt -export -out domain.pfx
+openssl pkcs12 -inkey eras.key -in eras.crt -export -out eras-backend.pfx
 ```
-
+## Give permission to the certificates
+```bash
+chmod 644 eras.key
+chmod 644 eras.crt
+chmod 644 eras-backend.pfx
+```
 ## Create a nginx.conf in a EC2's folder
 ```bash
 server {
