@@ -29,7 +29,29 @@ The security group inbound rules were changed for the instance:
 * PORTS: 8443 - TCP (Keycloak server)
 * PORT: 8080 - TCP (Backend - swagger access - without SSL)
 
-## Steps to Complete a Successful Deployment
+# Steps to Complete a Successful Deployment
 
 By using the workflows stablished at each repository, the deployment process should be completed successfully.
-First at the ERAS repository, the workflow is in charge of taking the submodules commit references for each repository and set them at the EC2 instance as the versions to be deployed. This process is done whenever a change is push to the main branch.
+
+## Workflows
+Initially, within the ERAS repository, the workflow is responsible for capturing the commit references of submodules for each repository and setting these as the versions to be deployed on the EC2 instance. This process is initiated whenever a change is pushed to the main branch.
+
+If a change is pushed to the main branch but doesn't alter the commit references for the submodules, the workflow will still be initiated. However, since there are no changes in the versions for BE and FE, the containers on the EC2 instance will restart with the same versions. If changes were made to the image generated for the versions, the updated image will be pulled and used to run the containers.
+
+> ![image](https://github.com/user-attachments/assets/69ea79dd-6e33-4e1d-8ce4-8883e4108e44)
+
+The workflows in each submodule repository are responsible for building and pushing the corresponding images. During this process, the secrets and variables set in the repositories are replaced in the building image process and can be inspected to ensure the resulting image has the expected or required changes in these configurations.
+
+> ![image](https://github.com/user-attachments/assets/81750c9f-228e-44ae-a7ae-83a2a7e25e09)
+
+## Changing Secrets & Vars - Rerunning workflows
+
+All the repositories have secrets and variables created to be used in workflows, some of which are used in the configurations for the images as mentioned earlier. If you need to change or update any of these variables, go to the repository, navigate to the 'Settings' tab, and find the 'Secrets & variables' dropdown in the sidebar menu. Click on the 'Actions' option to view and modify the defined secrets and variables.
+
+To re-run a workflow and use the updated secrets/vars, simply click on the result status from the last workflow execution and enter the details for the required step:
+
+> ![image](https://github.com/user-attachments/assets/7e6f7f77-d8b9-4dd3-bd68-d975e3439bab)
+
+Then, you can choose whether to re-run all the jobs related to the workflow execution or just re-run the desired step, such as the image creation at the package step:
+
+> ![image](https://github.com/user-attachments/assets/fe2726ac-fb4d-4545-ae8a-e322aa0444bf)
