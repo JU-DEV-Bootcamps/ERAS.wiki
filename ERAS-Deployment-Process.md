@@ -29,3 +29,7 @@ The security group inbound rules were changed for the instance:
 * PORTS: 8443 - TCP (Keycloak server)
 * PORT: 8080 - TCP (Backend - swagger access - without SSL)
 
+## Steps to Complete a Successful Deployment
+
+By using the workflows stablished at each repository, the deployment process should be completed successfully.
+First at the ERAS repository, the workflow is in charge of taking the submodules commit references for each repository and set them at the EC2 instance as the versions to be deployed. This process is done whenever a change is push to the main branch.
