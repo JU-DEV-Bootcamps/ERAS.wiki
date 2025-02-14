@@ -29,6 +29,16 @@ The security group inbound rules were changed for the instance:
 * PORTS: 8443 - TCP (Keycloak server)
 * PORT: 8080 - TCP (Backend - swagger access - without SSL)
 
+## Deployment Automatic Process
+
+The deployment project is based on Docker containers running on the EC2 instance, configured and initialized by a Docker Compose file. To achieve the automatic process, the workflow creates a file in JSON notation with the tags for the BE and FE and their versions (short commits for submodules) that are currently added to the ERAS repository. This file is called `versions.json`.
+
+Once this file is created at the ~/deploy location on the EC2 instance, the workflow uses two bash script files to complete the required steps:
+* setVersions.sh: This file uses the versions file to create a new .env file used in the Docker Compose with the updated versions (if any).
+* containers.sh: This file executes all the necessary Docker commands to stop, re-run, and clean up unused images or containers in the instance.
+
+That's how the automatic deployment process is completed. However, if you want to manually set different image versions and run them for test purposes, you should look for the ~/app/.env file and set the required image tag versions for the BE or FE there. Then manually run the commands to bring down and bring up the Docker Compose.
+
 # Steps to Complete a Successful Deployment
 
 By using the workflows stablished at each repository, the deployment process should be completed successfully.
