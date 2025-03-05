@@ -34,4 +34,46 @@ export class PdfComponent {
 }
 
 ```
+## Backend - [PdfSharp] (https://www.pdfsharp.net/?AspxAutoDetectCookieSupport=1)
+
+
+```c#
+using System;
+using System.Text;
+using PdfSharpCore.Pdf;
+using PdfSharpCore.Drawing;
+
+public class Program
+{
+    public static void Main()
+    {
+        // Ensure the encoding provider is registered
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+
+        // Create a new PDF document
+        PdfDocument document = new PdfDocument();
+        document.Info.Title = "My PDF";
+
+        // Create an empty page
+        PdfPage page = document.AddPage();
+
+        // Get an XGraphics object for drawing
+        XGraphics gfx = XGraphics.FromPdfPage(page);
+
+        // Create a font
+        XFont font = new XFont("Verdana", 20, XFontStyle.Bold);
+
+        // Draw the text
+        gfx.DrawString("Hello, World!", font, XBrushes.Black, new XRect(0, 0, page.Width, page.Height), XStringFormats.TopLeft);
+
+        // Save the document
+        const string filename = "MyPDF.pdf";
+        document.Save(filename);
+
+        // Optional: Confirm successful creation
+        Console.WriteLine("PDF generated successfully using PdfSharp.");
+    }
+}
+```
+
 
