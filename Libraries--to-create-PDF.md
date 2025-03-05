@@ -42,7 +42,7 @@ export class PdfComponent {
 }
 
 ```
-## Backend - [PdfSharp](https://www.pdfsharp.net/?AspxAutoDetectCookieSupport=1)
+## Backend - [PdfSharp](https://www.pdfsharp.net/)
 
 
 ```c#
