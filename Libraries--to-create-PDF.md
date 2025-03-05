@@ -9,7 +9,13 @@ import html2canvas from "html2canvas-pro";
 
 @Component({
   selector: "app-pdf",
-  templateUrl: "./pdf.component.html",
+  template: `
+    <div #contentToExport>
+      <h1>Contenido a exportar</h1>
+      <p>Este es el contenido que deseas exportar como PDF.</p>
+    </div>
+    <button (click)="generatePDF()">Generar PDF</button>
+  `,
   styleUrls: ["./pdf.component.css"],
 })
 export class PdfComponent {
