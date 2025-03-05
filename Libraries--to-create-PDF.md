@@ -19,6 +19,8 @@ import html2canvas from "html2canvas-pro";
   styleUrls: ["./pdf.component.css"],
 })
 export class PdfComponent {
+  @ViewChild('contentToExport') contentToExport!: ElementRef;
+
   constructor() {}
 
   generatePDF() {
