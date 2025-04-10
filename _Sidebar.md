@@ -11,6 +11,7 @@
   * [Sprint Planning Views](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Sprint-Planning-views)
   * [Story Points in Agile Project Planning](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Story-Points-in-Agile-Project-Planning)
   * [Tool Proposals](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Tool-researchs-and-proposals)
+  * [Translate From CL to ERAS](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Translate-From-Cosmic-Latte-To-ERAS-Domain)
   * Frontend - Angular 19
     * [Project Folder Structure](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Angular-Project-Folder-Structure)
     * [State Management](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Angular-State-Management)
