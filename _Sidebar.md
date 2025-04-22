@@ -2,7 +2,7 @@
 <summary><h2>Research and Agreements</h2></summary>  
 
 * Agreements
-  * [Database Selection](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Canvas-LMS-API-Integration)
+  * [Canvas LMS Integration](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Canvas-LMS-API-Integration)
   * [Database Selection](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Database-Design)
   * [Database ERM](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Database-modeling-%E2%80%90-refactor)
   * [Branching Strategy](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Branching-strategy)
