@@ -60,6 +60,12 @@ Examples:
 
 ## Story point assignment
 
+## Data source
+We gather data from Cosmic Latte's polls.
+
+### Multiple answers
+Whenever we encounter a question with multiple choices, we interpret the final risk value of said question as the average of the options chosen.
+
 # MORE
 * best practices for coding 
 * Branching strategies 
