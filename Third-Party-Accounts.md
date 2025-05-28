@@ -31,4 +31,4 @@
 **GitHub**
 * user: eras.ju.project@gmail.com
 * password: 3r4sP4ssw0rd@#
-* access oken for packages: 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
+* access oken for packages: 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
