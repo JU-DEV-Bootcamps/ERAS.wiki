@@ -1,7 +1,7 @@
 **Cosmic-latte**
 * sandbox: https://staging.cosmic-latte.com/eras-sandbox/u/0
 * email: eras.ju.project@gmail.com
-* API key: 43db78b85d4d8e22687be25314bf1732
+* API key: 4c9cc98501724ef37ee22aa4cf8c72a5
 
 **Gmail**
 * email: eras.ju.project@gmail.com
