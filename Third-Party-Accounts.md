@@ -34,3 +34,8 @@
 * password: 3r4sP4ssw0rd@#
 * access oken for packages: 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
 * token full access: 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
+
+**Testlink**
+* URL : https://testlink.jalasoft.local/
+* User with Jalasoft credentials (Connection via VPN)
+* To enable more user, create ticket in Netsuite 
