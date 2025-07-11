@@ -12,7 +12,7 @@ The following release has as a main focus bug fixing but also includes new featu
 * Fixed the issue of Heatmaps not being displayed when having multiple polls imported.
 * Corrected a bug where the Evaluation result was not being shown.
 * Improved page navigation's performance on the "Answer Detail" sections of reports' modals, which were too slow.
-<img width="50%" height="auto" alt="{834432B9-183A-4ADD-9543-CEB1599A9351}" src="https://github.com/user-attachments/assets/759a7bde-92e1-44ea-bfab-945ea052e3c2" />
+<img width="75%" height="auto" alt="{834432B9-183A-4ADD-9543-CEB1599A9351}" src="https://github.com/user-attachments/assets/759a7bde-92e1-44ea-bfab-945ea052e3c2" />
 
 ## ✨ New Features
 * BE Authorization: Implemented backend-level authorization for secured endpoints.
@@ -21,7 +21,7 @@ The following release has as a main focus bug fixing but also includes new featu
   * Now, when using many features (like importing) user must go to /cosmic-latte and create a new configuration, having Cosmic Latte as a service provider
   * On /cosmic-latte user can check the health status of the service, edit it or remove it.
   * Multiple configurations can be created and provide isolation for Test Evaluations.
-<img width="50%" height="auto" margin="auto" alt="{36DBF55B-E935-46F0-800D-6E0C6999A490}" src="https://github.com/user-attachments/assets/c991d860-58e2-4e77-9eea-0359da3f7445" />
+<img width="75%" height="auto" margin="auto" alt="{36DBF55B-E935-46F0-800D-6E0C6999A490}" src="https://github.com/user-attachments/assets/c991d860-58e2-4e77-9eea-0359da3f7445" />
 
 ## 🔧 Improvements
 * Implemented a validator for empty spaces in form fields to avoid invalid submissions.
