@@ -1,4 +1,4 @@
-# Release Notes - v1.0.1 - 2025/07/11
+# Introduction
 The following release has as a main focus bug fixing but also includes new features, like adding user-customized configurations for different service providers and security authorization for multiple endpoints.
 
 ## 🐛Bugs Fixed
