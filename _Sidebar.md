@@ -46,5 +46,10 @@
 
   * [Cosmic Latte API](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Documentation-API-Cosmic-Latte)
 </details>
+<details>
+  <summary><h2>Release Notes<h2></summary>  
+
+  * [1.0.1](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Release-Notes-%E2%80%90-v1.0.1-%E2%80%90-2025-07-11)
+</details>
 
   ## * [3rd Party Accounts](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Third-Party-Accounts)
