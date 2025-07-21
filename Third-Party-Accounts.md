@@ -39,3 +39,6 @@
 * URL : https://testlink.jalasoft.local/
 * User with Jalasoft credentials (Connection via VPN)
 * To enable more user, create ticket in Netsuite 
+
+**KEY**
+[eras_key.zip](https://github.com/user-attachments/files/21353477/eras_key.zip)
