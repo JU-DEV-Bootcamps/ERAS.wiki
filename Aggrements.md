@@ -72,4 +72,4 @@ Whenever we encounter a question with multiple choices, we interpret the final r
 * Version control strategies
 * Proposed libraries
 * Testing practices and minimum code coverage 
-* 
+* Compromise for when to move to "Ready for testing" and more
