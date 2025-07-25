@@ -49,6 +49,7 @@
 <details>
   <summary><h2>Release Notes<h2></summary>  
 
+  * [1.0.2 - 2025/07/25](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Release-Notes-%E2%80%90-v1.0.2-%E2%80%90-2025-07-25)
   * [1.0.1 - 2025/07/11](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Release-Notes-%E2%80%90-v1.0.1-%E2%80%90-2025-07-11)
 </details>
 
