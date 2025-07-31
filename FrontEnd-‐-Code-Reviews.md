@@ -1,0 +1,1 @@
+TODO: Define standards to keep in mind and check at code reviews time
