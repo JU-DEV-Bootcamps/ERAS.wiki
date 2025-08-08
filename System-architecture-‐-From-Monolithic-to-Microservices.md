@@ -3,6 +3,9 @@
 ## Introduction
 Microservices architecture is an alternative to monolithic architecture, where the application is divided into smaller, independent services that communicate over a network. Each service typically handles a specific business function and can be developed, deployed, and scaled independently. 
 
+<img width="880" height="460" alt="68747470733a2f2f6d656469612e6c6963646e2e636f6d2f646d732f696d6167652f443444313241514861536e34424b4f473049412f61727469636c652d636f7665725f696d6167652d736872696e6b5f3630305f323030302f302f3137323130383737353833" src="https://github.com/user-attachments/assets/ffcd1f2f-3c0b-48d6-a171-a0dc6773573d" />
+
+
 ## Key Characteristics
 * Decoupled Components: Each service operates independently, with its own codebase and database.* Independent Deployment: Services can be updated and deployed independently without affecting the entire system.
 * Horizontal Scaling: Scaling can be achieved by adding more instances of specific services.
