@@ -18,6 +18,7 @@ For information about different technologies considered and the reasoning behind
 ### Backend
 * Framework: [ASP.NET 8.0](https://dotnet.microsoft.com/es-es/apps/aspnet)
 * For ORM: [Entity Framework Core](https://learn.microsoft.com/es-es/ef/core/)
+* For PDF Report generation: [QuestPDF](https://www.questpdf.com/)
 
 ### Testing
 * API Testing: [PostMan](https://www.postman.com/)
