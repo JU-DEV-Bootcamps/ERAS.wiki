@@ -312,7 +312,147 @@ export class AppComponent {
 ### Conclusion
 (David) In conclusion, I think we should use NGX Charts, primarily because it has native integration within Angular. However, I don't have experience using Angular or NGX Charts, so we should consult with the front-end trainer to know what other details we should take into account. However Chart JS is a good tool too, we should keep it as a second option.
 
-## Frontend
+## PDF generation
+### Html2Canvas
+[html2canvas](https://www.npmjs.com/package/html2canvas-pro) - [jsPDF](https://www.npmjs.com/package/jspdf)
+
+```typescript
+import { jsPDF } from "jspdf";
+import html2canvas from "html2canvas-pro";
+
+@Component({
+  selector: "app-pdf",
+  template: `
+    <div #contentToExport>
+      <h1>Contenido a exportar</h1>
+      <p>Este es el contenido que deseas exportar como PDF.</p>
+    </div>
+    <button (click)="generatePDF()">Generar PDF</button>
+  `,
+  styleUrls: ["./pdf.component.css"],
+})
+export class PdfComponent {
+  @ViewChild('contentToExport') contentToExport!: ElementRef;
+
+  constructor() {}
+
+  generatePDF() {
+    const element = this.contentToExport.nativeElement;
+
+    html2canvas(element, { scale: 2, useCORS: true })
+      .then((canvas) => {
+        const imgData = canvas.toDataURL("image/png");
+        const pdf = new jsPDF("p", "mm", "a4");
+        const imgWidth = 208;
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+        pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
+        pdf.save("output.pdf");
+      })
+      .catch((error) => {
+        console.error("Error al generar el PDF:", error);
+      });
+  }
+}
+
+```
+
+### QuestPDF
+[QuestPDF](https://www.questpdf.com/) is a very popular and easy-to-use C# chart library.
+* It relies on the compose design pattern
+* Declarative approach
+* Offers basic charts like bars, lines, pies, heatmaps etc. with the help of the [ScottPlot](https://scottplot.net/) library
+
+#### PROS
+* Easy to learn and use
+* Handles many common problems, like page separation
+
+#### CONS
+* Difficult high customization
+
+#### Example
+This minimal setup demonstrates how to display a basic page.Document:
+```
+Document
+	.Create(document =>
+	{
+		document.Page(page =>
+		{
+			page.Size(PageSizes.Postcard);
+			page.Margin(0.3f, Unit.Inch);
+
+			page.Header()
+				.Text("Hello PDF!")
+				.FontSize(28)
+				.Bold()
+				.FontColor(Colors.Blue.Darken2);
+
+			page.Content()
+				.Background(Colors.LightBlue.Lighten3);
+
+			page.Footer()
+				.AlignCenter()
+				.Text("Footer!");
+		});
+	})
+	.GeneratePdfAndShow();
+```
+
+### PDFSharp
+[PdfSharp](https://www.pdfsharp.net/) is an open-source .NET library that easily creates and processes PDF documents. 
+
+#### PROS
+* Open-Source
+* Highly customizable
+* Allows functionality to modify, merge, and split existing PDF files
+
+#### CONS
+* Fine-grained control over styles. May take a lot of time to stylize page
+* Must create charts from scratch
+
+#### Example
+```c#
+using System;
+using System.Text;
+using PdfSharpCore.Pdf;
+using PdfSharpCore.Drawing;
+
+public class Program
+{
+    public static void Main()
+    {
+        // Ensure the encoding provider is registered
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+
+        // Create a new PDF document
+        PdfDocument document = new PdfDocument();
+        document.Info.Title = "My PDF";
+
+        // Create an empty page
+        PdfPage page = document.AddPage();
+
+        // Get an XGraphics object for drawing
+        XGraphics gfx = XGraphics.FromPdfPage(page);
+
+        // Create a font
+        XFont font = new XFont("Verdana", 20, XFontStyle.Bold);
+
+        // Draw the text
+        gfx.DrawString("Hello, World!", font, XBrushes.Black, new XRect(0, 0, page.Width, page.Height), XStringFormats.TopLeft);
+
+        // Save the document
+        const string filename = "MyPDF.pdf";
+        document.Save(filename);
+
+        // Optional: Confirm successful creation
+        Console.WriteLine("PDF generated successfully using PdfSharp.");
+    }
+}
+```
+
+#### Conclusion
+(Mauro) Since QuestPDF has seamless integration with ScottPlot, we can easily create reports like bars, donuts and heatmaps. Also, I asked Marcel and high customization isn't a priority.
+
+## Frameworks - Frontend
 ### Angular 19
 [Angular](https://angular.dev/) is a front-end, component based framework, built on Typescript.
 
@@ -326,7 +466,7 @@ export class AppComponent {
 ### Conclusion
 (Mauro) Angular is the only contender, since it's the only contender we're all familiar with and its PROS outweigh its CONS.
 
-## Backend
+## Frameworks - Backend
 ### ASP.NET 8
 [ASP.NET](https://dotnet.microsoft.com/es-es/apps/aspnet)
 
