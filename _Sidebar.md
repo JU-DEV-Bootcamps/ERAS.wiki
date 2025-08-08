@@ -45,6 +45,7 @@
   <summary><h2>External Services<h2></summary>  
 
   * [Cosmic Latte API](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Documentation-API-Cosmic-Latte)
+  * [Keycloak User Roles Assignment](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Keycloak-Role-Assignment-and-Creation)
 </details>
 <details>
   <summary><h2>Release Notes<h2></summary>  
