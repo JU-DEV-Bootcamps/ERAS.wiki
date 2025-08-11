@@ -50,9 +50,14 @@ Given that all these nodes will share the same Virtual Private Cloud (VPC) outsi
 
 
 # Current development state
-A test was implemented were different EC2 instances can be reached by the API Gateway *and the public internet*.
+A test was implemented using Direct Public Integration. This means that different EC2 instances can be reached by the API Gateway *and the public internet*.
+<img width="1340" height="806" alt="{EB7511DE-CF9C-4790-9353-AAA5B7107922}" src="https://github.com/user-attachments/assets/e787c13d-0c1c-46b8-a872-937f7c68723d" />
+
 The next steps would be to set the different EC2 instances in a private network and having the API Gateway to be the only way to communicate.
 For this, we're going to need an [AWS Session Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html)
+
+<img width="1439" height="695" alt="{97D04E6B-0EFA-4B26-8C7A-4F434D0AC1E6}" src="https://github.com/user-attachments/assets/40cc8771-f637-4d42-bac0-4e4ffe5f1148" />
+
 
 ## Resources
 [AWS Docs](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices.html)
