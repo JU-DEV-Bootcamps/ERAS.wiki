@@ -19,6 +19,8 @@
     * [Best Practices](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Best-Practices-Angular)
     * [Chart Library](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/)
     * [Chart Library - ApexCharts](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Chart-Library-Documentation)
+    * [ERAS FrontEnd - Coding Styles](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/ERAS-FrontEnd-%E2%80%90-Coding-Styles)
+
   * Backend - ASP .NET8
     * [API Auth2 Flow](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Api-authentication-flow)
     * [Best Practices](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Best-Practices-for-C%23-Development)
