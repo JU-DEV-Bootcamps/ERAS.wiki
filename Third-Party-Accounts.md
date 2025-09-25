@@ -28,6 +28,7 @@
 * user: eras.ju.project@gmail.com
 * password: P4ssw0rd@#
 * pat: dckr_pat_fT93a3DW0OMtBwFwHaApuxxh9r8
+* pat: dckr_pat_TcSTJz9Xxzx12-ikD01FF46TZ6s
 
 **GitHub**
 * user: eras.ju.project@gmail.com
