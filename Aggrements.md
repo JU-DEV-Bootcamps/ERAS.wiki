@@ -72,7 +72,7 @@ Every end of sprint a demo meeting is performed to show the progress to the clie
 1 Day before the Demo a code freeze. Any US passed to Ready for Test will be included at the previous deadline.
 Regularly SM should- Start checking stuff to decide and see what's going to the demo.
 
-### QA
+### QA (added 10/13/2025)
 The bug tickets should include a QA that helps to define the QAAC
 The areas where the fix should have an impact should be explained to the QA in the ticket.
 
