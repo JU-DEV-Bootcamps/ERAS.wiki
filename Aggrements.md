@@ -67,6 +67,15 @@ We gather data from Cosmic Latte's polls.
 ### Multiple answers
 Whenever we encounter a question with multiple choices, we interpret the final risk value of said question as the average of the options chosen.
 
+### Demo meetings (added 10/13/2025)
+Every end of sprint a demo meeting is performed to show the progress to the client.
+1 Day before the Demo a code freeze. Any US passed to Ready for Test will be included at the previous deadline.
+Regularly SM should- Start checking stuff to decide and see what's going to the demo.
+
+### QA
+The bug tickets should include a QA that helps to define the QAAC
+The areas where the fix should have an impact should be explained to the QA in the ticket.
+
 # MORE
 * best practices for coding 
 * Branching strategies 
