@@ -60,13 +60,14 @@ Examples:
 2. ERAS-BE:1.0.2-2342e1e-prod
 
 ## Story point assignment
-The ticket should follow these characteristics before the story point assignment as part of the Definition of Ready
-Ticket name: to track the sub-module and location of every ticket should contain in the name the following format:
+
+## The ticket should follow these characteristics before the story point assignment as part of the Definition of Ready
+1. Ticket name: to track the sub-module and location of every ticket should contain in the name the following format:
 {submodule}-{Area}:{Description} 
 The submodule: should be (BE for Backend, FE for Frontend, RT for root "ERAS")
-Area: should be the area of the page where is applied Example Configurations, Dynamic Heatmap
-Description: The classic descriptive tittle.
-Labels: Every ticket when is created or identified the sub-module and/or the area affected, a related label should be added to the ticket to track in the future the ticket.
+* Area: should be the area of the page where is applied Example Configurations, Dynamic Heatmap
+* Description: The classic descriptive tittle.
+2. Labels: Every ticket when is created or identified the sub-module and/or the area affected, a related label should be added to the ticket to track in the future the ticket.
 
 ## Data source
 We gather data from Cosmic Latte's polls.
