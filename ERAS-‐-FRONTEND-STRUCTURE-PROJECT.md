@@ -1,4 +1,4 @@
-## ERAS - FRONTEND STRUCTURE PROJECT
+## Table of Contents
 - [Folders Structure](#folders-structure)
 - [Main Folders description ](#main-folders-description)
 - [Path Aliases](#path-aliases)
@@ -112,7 +112,7 @@ Deep core - modules - shared
     └── main.ts
 ```
 
-[⬆️ Back to Top](#eras---frontend-structure-project)
+[⬆️ Back to Top](#table-of-contents)
 
 ## Main Folders description
 > **Core** folder, holds services, components, and utilities that should exist exactly once on our application, things like singletons or fundamental features. This is the backbone of our application.
