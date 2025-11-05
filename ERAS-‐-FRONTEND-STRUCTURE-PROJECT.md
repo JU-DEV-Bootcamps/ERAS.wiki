@@ -111,7 +111,7 @@ Deep core - modules - shared
     └── main.ts
 ```
 
-[⬆️ Back to Top]()
+[⬆️ Back to Top](#)
 
 ## Main Folders description
 > **Core** folder, holds services, components, and utilities that should exist exactly once on our application, things like singletons or fundamental features. This is the backbone of our application.
@@ -146,7 +146,7 @@ Deep core - modules - shared
 | **pipes** | Reusable pipes - e.g., DateFormatPipe, CapitalizePipe, FilterPipe. |
 
 
-[⬆️ Back to Top](#eras---frontend-structure-project)
+[⬆️ Back to Top](#)
 
 ## Path Aliases
 Keeping in mind that **core, modules and shared** folders are the main layers of our aplication, we enable the followng alias at our tsconfig.json file.
@@ -160,7 +160,7 @@ Keeping in mind that **core, modules and shared** folders are the main layers of
   },
 }
 ```
-[⬆️ Back to Top](#eras---frontend-structure-project)
+[⬆️ Back to Top](#)
 
 ## Follow Angular LIFT principle
 Keep in mind and follow [LIFT](https://angular.io/guide/styleguide#lift) principle.  
@@ -178,7 +178,7 @@ Do structure the application such that you can Locate code quickly, Identify the
 
 **Why?** - LIFT provides a consistent structure that scales well, is modular, and makes it easier to increase developer efficiency by finding code quickly.
 
-[⬆️ Back to Top](#eras---frontend-structure-project)
+[⬆️ Back to Top](#)
 
 ## Benefits
 
@@ -191,7 +191,7 @@ Do structure the application such that you can Locate code quickly, Identify the
 > **Testable** > Modules and services are isolated and easier to test.  
 
 
-[⬆️ Back to Top](#eras---frontend-structure-project)
+[⬆️ Back to Top](#)
 
 ## Takeaway
 This structure was designed for clarity, scalability, and maintainability.
@@ -203,4 +203,4 @@ shared → Reusable UI and utilities
 
 modules → Domain-specific features modules
 
-[⬆️ Back to Top](#eras---frontend-structure-project)
+[⬆️ Back to Top](#)
