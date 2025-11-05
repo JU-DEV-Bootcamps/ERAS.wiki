@@ -1,4 +1,3 @@
-## Table of Contents
 - [Folders Structure](#folders-structure)
 - [Main Folders description ](#main-folders-description)
 - [Path Aliases](#path-aliases)
@@ -112,7 +111,7 @@ Deep core - modules - shared
     └── main.ts
 ```
 
-[⬆️ Back to Top](#table-of-contents)
+[⬆️ Back to Top](#)
 
 ## Main Folders description
 > **Core** folder, holds services, components, and utilities that should exist exactly once on our application, things like singletons or fundamental features. This is the backbone of our application.
