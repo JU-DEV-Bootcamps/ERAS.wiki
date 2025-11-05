@@ -1,4 +1,3 @@
-## Table of Contents
 - [Description](#description)
 - [TypeScript coding style guide](#typeScript-coding-style-guide)
   - [Naming conventions](#naming-conventions)
@@ -68,7 +67,7 @@ enum StatusUser {}
 
 ---
 
-[⬆️ Back to Top](#table-of-contents)
+[⬆️ Back to Top](#)
 
 ### Naming
 **Clarity is king!!!**  
@@ -177,7 +176,7 @@ function print(car: Car): void {
 
 ---
 
-[⬆️ Back to Top](#table-of-contents)
+[⬆️ Back to Top](#)
 
 ### Naming Booleans
 **1. Do NOT use negative names for boolean variables.**
@@ -216,7 +215,7 @@ const isEnabled = false;
 
 
 ---
-[⬆️ Back to Top](#table-of-contents)
+[⬆️ Back to Top](#)
 
 ## Angular coding style guide
 
@@ -301,7 +300,7 @@ import { getEvalClass } from '@modules/lists/utils/evaluations.util';
 **Why?** Makes import statements cleaner and easier to understand. 
 **Why?** Improves maintainability and refactoring.
 
-[⬆️ Back to Top](#table-of-contents)
+[⬆️ Back to Top](#)
 
 
 ## Git project management system
@@ -317,7 +316,7 @@ import { getEvalClass } from '@modules/lists/utils/evaluations.util';
 
 ---
 
-[⬆️ Back to Top](#table-of-contents)
+[⬆️ Back to Top](#)
 
 
 
