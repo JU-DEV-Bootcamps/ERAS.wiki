@@ -85,4 +85,4 @@ https://github.blog/changelog/2023-01-31-roadmap-in-projects-public-beta/
 
 During the planning meeting should be important to know the availability of the team members and prevent to assign more points to the team or to the member without keep in mind the requested vacations. Every team member should set the vacations on the Team calendar following this guide.
 
-## [Set the vacation on Teams}(https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Set-the-vacations-on-the-Calendar-of-Teams.)
+[Set the vacation on Teams](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Set-the-vacations-on-the-Calendar-of-Teams.)
