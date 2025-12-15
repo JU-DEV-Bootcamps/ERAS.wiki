@@ -29,6 +29,7 @@
     * [Entity Framework](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Entity-Framework-Core,-approaches-and-deployment-flow)
     * [](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/)
     * [Hexagonal and Onion Architecture](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Hexagonal-and-Onion-Architecture)
+    * [Creation of Polls](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/BE-%E2%80%90-Polls-table:-Research-how-polls-are-created)
 </details>
 <details>
   <summary><h2>Architecture<h2></summary>  
