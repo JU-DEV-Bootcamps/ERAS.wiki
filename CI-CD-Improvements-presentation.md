@@ -1,4 +1,4 @@
-Presentation for the improvementes of CI/CD https://jalacorp-my.sharepoint.com/:p:/g/personal/luis_herbas_jalasoft_com/IQDOC5wy8EZtR4tTB73RXJNbAea-cC_Zz50b5S1TKO_kVJU?e=HrkPcb
+Presentation for the improvementes of CI/CD https://jalacorp.sharepoint.com/:p:/s/SES-ERAS/IQDEpm73hH6ETKyZwX16gIPxAbvz65BLI4skCtkOGbM5O-o?e=uvte7Z
 
 The improvements at this point are: the creation and usage new YAML files oriented to work with Local runner can handle the deployment in local and public IPS.
 
