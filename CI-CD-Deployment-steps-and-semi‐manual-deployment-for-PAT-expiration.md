@@ -29,7 +29,7 @@ Production is a special case because the branch of production should have a diff
 
 * Navigate to Settings/Secrets and variables/Actions
 
-<img width="1366" height="896" alt="image" src="https://github.com/user-attachments/assets/9c0ce88f-a223-4e2e-8d9f-ec42561a4346" />
+<img width="1366" height="auto" alt="image" src="https://github.com/user-attachments/assets/9c0ce88f-a223-4e2e-8d9f-ec42561a4346" />
 
 * Click on the button Manage environment secrets
 
