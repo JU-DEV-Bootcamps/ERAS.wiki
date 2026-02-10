@@ -22,6 +22,7 @@
     * [ERAS FrontEnd - Coding Styles](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/ERAS-FrontEnd-%E2%80%90-Coding-Styles)
     * [ERAS ‐ FRONTEND STRUCTURE PROJECT](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/ERAS-%E2%80%90-FRONTEND-STRUCTURE-PROJECT#)
     * [Forms Factory](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/FORMS-%E2%80%90-FACTORY)
+    * [Version managment](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Version-managments-on-ERAS)
 
   * Backend - ASP .NET8
     * [API Auth2 Flow](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Api-authentication-flow)
