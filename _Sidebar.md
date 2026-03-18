@@ -64,5 +64,6 @@
 </details>
 
   ## * [3rd Party Accounts](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Third-Party-Accounts)
-
-<summary><h2>Troubleshoot Issues</h2></summary>  
+<details>
+   <summary><h2>Troubleshoot Issues</h2></summary>  
+</details>
