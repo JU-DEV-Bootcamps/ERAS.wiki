@@ -69,5 +69,6 @@
 </details>
 <details>
   <summary><h2>QE Onboarding<h2></summary>  
+
   * [Overview](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/QE-Onboarding-%E2%80%93-Home)
-  </details>
+</details>
