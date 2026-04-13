@@ -1,4 +1,4 @@
-# Welcome
+# Welcome 👋
 
 Welcome to the Quality Engineering (QE) team!
 This space is designed to help you quickly understand how we work, what tools we use, and how to contribute effectively from your first days.
