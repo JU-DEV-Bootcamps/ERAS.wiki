@@ -8,7 +8,7 @@ These are the environments where you will test and validate features.
 
 | Environment | URL | Purpose | Notes |
 |------------|-----|--------|------|
-| Dev        | [[Developemnt](https://10.24.80.173/home)] | Used by developers for initial testing | No certifications applied needed |
+| Dev        | [[Development](https://10.24.80.173/home)] | Used by developers for initial testing | No certifications applied needed |
 | Staging    | [[EC2](https://ec2-18-219-214-67.us-east-2.compute.amazonaws.com/home)] | Pre-production environment | Used for release validation |
 | Production | [[Production](https://eras.jala.university/home)] | Live system | Certifications applied might be needed|
 
