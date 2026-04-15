@@ -50,3 +50,65 @@ Select the environment: develop
 
 **If any issues:**
 If deployment failed, inform to Technical Lead
+
+
+## Process to generate a new Key to be approved
+
+1. Navigate ERAS main repository
+https://github.com/JU-DEV-Bootcamps/ERAS
+2. Navigate to User navigation settings(top right section) > Settings 
+3. Click on Developer settings
+4. Expand Personal access tokens 
+5. Select Tokens(classic)
+6. Click 'Generate new token' > Generate New token (Fine-grained, repo-spoke)
+7. Configure token
+Name: [Token name]
+Description: e.g.: Eras Key to deploy Backend and Frontend
+Expiration: 30 days(! not possible to generate for more days)
+Repository access:  All repositories
+Resource owner: JU-DEV-Bootcamps
+Set permission:
+Actions				Read and write
+Variables 			Read-only
+Administration			Read-only
+Artifact metadata		Read-only
+Attestations			Read-only
+Codespaces			Read and write
+Codespaces lifecycle admin	Read and write
+Codespaces metadata		Read-only
+Codespaces secrets		Read and write
+Contents			Read-only
+Dependabot secrets		Read-only
+Deployments			Read and write
+Discussions			Read-only
+Environments			Read-only
+Issues				Read-only
+Merge queues			Read-only
+Metadata			Read-only
+Pages				Read-only
+Pull requests			Read-only
+Secret scanning alert dismissal requests	Read-only
+Repository security advisories	Read-only
+Custom properties		Read-only
+Webhooks			Read-only
+Secret scanning alerts		Read-only
+Secret scanning push protection bypass requests	Read-only
+Secrets				Read-only
+Code scanning alerts		Read and write
+Commit statuses			Read-only
+Dependabot alerts		Read-only
+Workflows			Read and write
+
+8. Click "Generate token"
+9. Send request for approval to Technical lead(Marcel)
+10. Once approved, 'copy the personal access token'. If needed regenerate the token for the key and copy it
+11. Navigate to Settings page of Main repository
+https://github.com/JU-DEV-Bootcamps/ERAS/settings
+12. Select 'Secret and variables'> Actions
+13. Search in the 'Repository secrets' for PAT_TOKEN
+14. Click on edit of PAT_TOKEN item and paste the token generated, then click on 'Update secret'
+
+
+
+
+
