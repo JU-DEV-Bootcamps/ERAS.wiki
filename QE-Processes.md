@@ -84,11 +84,11 @@ https://github.com/JU-DEV-Bootcamps/ERAS
 6. Click 'Generate new token' > Generate New token (Fine-grained, repo-spoke)
 7. Configure token
 Name: [Token name]
-Description: e.g.: Eras Key to deploy Backend and Frontend
-Expiration: 30 days(! not possible to generate for more days)
-Repository access:  All repositories
-Resource owner: JU-DEV-Bootcamps
-Set permission:
+* Description: e.g.: Eras Key to deploy Backend and Frontend
+* Expiration: 30 days(! not possible to generate for more days)
+* Repository access:  All repositories
+* Resource owner: JU-DEV-Bootcamps
+* Set permission:
 Actions				Read and write
 Variables 			Read-only
 Administration			Read-only
