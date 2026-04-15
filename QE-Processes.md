@@ -5,11 +5,32 @@ Explain how QE work is done day-to-day
 
 Standardize QE responsibilities during deployment of changes to Development environment
 
-
-
 ### Requirements:
 1. Have installed Ubuntu
 2. Have Installed DBeaver
+
+
+## Database Configuration
+Process to configure the Database locally for development environment:
+
+1. Have installed DBeaver 26.0.1 and open it
+2. Create a new Connection with name postgres and the following configuration
+	5.1 Select PostgreSQL
+	5.2 Set Main tab
+		Host 127.0.0.1
+		Database: postgress
+		Username: eras_user
+		Password: eras_password
+		Show all databases: Checked
+	5.3 Set SSH tab
+		Host/IP: 10.24.80.173
+		User Name: ubuntu
+		Authentication Method: Public Key
+		Private Key: [Search for test_act.pem to open key for dev environment]
+ 
+3. Create a new database for with name:eras_db
+
+
 
 ## Deployment steps (step-by-step):
 
