@@ -16,6 +16,7 @@
   * Frontend - Angular 19
     * [Project Folder Structure](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Angular-Project-Folder-Structure)
     * [State Management](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Angular-State-Management)
+    * [QE Processes](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/QE-Processes)
     * [Best Practices](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Best-Practices-Angular)
     * [Chart Library](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/)
     * [Chart Library - ApexCharts](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Chart-Library-Documentation)
