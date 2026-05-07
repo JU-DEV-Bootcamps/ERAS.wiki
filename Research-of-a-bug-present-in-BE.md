@@ -45,6 +45,8 @@ So, every poll that uses these questionnaires has the same issue.
 
 The steps taken to resolve the bug followed a debugging process.
 In the Organization Questionnaires section, we attempted to change the value of the options for the cohort question after changing the status of the questionnaires to “unpublished.” However, the button to change the value—not the label—was disabled.
+<img width="800" height="375" alt="image" src="https://github.com/user-attachments/assets/4eec829a-1535-474e-b0cb-3e43c90f278e" />
+
 
 The Cosmic Latte team reported that this is the expected behavior unless the questionnaire is in draft status (in which case, there must be no evaluations associated with that questionnaire).
 Since this is an error that occurs when creating the questionnaire, the template was shared with Jala University staff to prevent this error in production.
