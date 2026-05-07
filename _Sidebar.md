@@ -31,6 +31,7 @@
     * [](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/)
     * [Hexagonal and Onion Architecture](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Hexagonal-and-Onion-Architecture)
     * [Creation of Polls](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/BE-%E2%80%90-Polls-table:-Research-how-polls-are-created)
+    * [Research of a bug in Cohort list](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Research-of-a-bug-present-in-BE)
 </details>
 <details>
   <summary><h2>Architecture<h2></summary>  
