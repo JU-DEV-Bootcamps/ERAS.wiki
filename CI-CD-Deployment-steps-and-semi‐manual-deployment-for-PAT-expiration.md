@@ -2,7 +2,7 @@ Pre-running recomendation
 
 Log using ssh to the runner machine, 10.24.80.173, perform a (docker system prune) to free hard drive space, and stop the running containers of BE and FE of this machine to free resources and reduce the possible errors of deployment.
 
-**Deployment for develop**
+## **Deployment for develop**
 On the ERAS Repository, navigate to actions and select "Deploy process on runner"
 
 Set the branch as Develop and the environment as develop (Default configuration)
@@ -11,21 +11,18 @@ Set the branch as Develop and the environment as develop (Default configuration)
 
 and press Run Workflow
 
-**Deployment for stagging**
+## **Deployment for staging**
 
-Similar to develop navigate to the Github action on the ERAS Project repository, but follow this order of configuration
-1 set the branch on main (wait some seconds to have the updated list of devices)
-2 set the environment staging.
-The configuration should look as :
-<img width="1919" height="auto" alt="image" src="https://github.com/user-attachments/assets/c79a6783-3824-4c5b-b250-b6a24cc49bdd" />
+Now, Staging has a special case because the branch of production should have a different name following the release plan. 
 
+**IMPORTANT:** 
 
-**Deployment for Production**
+Due to this line in the file: `stage_deploy_runner.yml`, which expects a variable to change the name branch for example some release, or by default 'main' branch.
+<img width="1567" height="auto" alt="image" src="https://github.com/user-attachments/assets/a4857755-a158-4bc3-9061-0cf1e6087df8" />
 
-Production is a special case because the branch of production should have a different name following the release plan. 
-**IMPORTANT:** The branch created on ERAS project should have the same name to the branch in Front end and Back end.
+The created branch should have the same name to the branch in ERAS-FE for Front end and ERAS-BE Back end.
 
-1.- Set the permission for the new branch of production on the production environment:
+1.- Set the permission for the new branch of staging on the staging environment:
 
 * Navigate to Settings/Secrets and variables/Actions
 
@@ -33,9 +30,9 @@ Production is a special case because the branch of production should have a diff
 
 * Click on the button Manage environment secrets
 
-<img width="1329" height="auto" alt="image" src="https://github.com/user-attachments/assets/484b8d96-0a3d-4fda-88c9-964084b27b02" />
+<img width="1419" height="416" alt="image" src="https://github.com/user-attachments/assets/975b0148-1bb0-4208-87fc-baca9cb0008c" />
 
-* click on production
+* Click on ${\color{red}staging}$
 
 * Set the new branch for release in the list of allowed branchs
 <img width="838" height="auto" alt="image" src="https://github.com/user-attachments/assets/1d006a0d-97a7-45e7-bc60-bda83b406158" />
@@ -43,10 +40,10 @@ Production is a special case because the branch of production should have a diff
 2.- Set the name of the branch as a variable
 
 * Navigate again to Settings/Secrets and variables/Actions and press the variables tab
-<img width="848" height="auto" alt="image" src="https://github.com/user-attachments/assets/04287f96-d021-4daa-9769-fc9178b6b20c" />
+<img width="808" height="auto" alt="image" src="https://github.com/user-attachments/assets/f4cdbcad-adab-48c4-abf7-834d98529f36" />
 
 * and search the repository variables
-<img width="868" height="auto" alt="image" src="https://github.com/user-attachments/assets/84d691a9-2539-4af3-af6d-ac86e67666bc" />
+<img width="861" height="auto" alt="image" src="https://github.com/user-attachments/assets/c0493c2a-bbb9-4df2-bea3-63983cd7593c" />
 
 * Update the ERAS_RELEASE_BRANCH with the new branch for release
 
@@ -58,7 +55,18 @@ Production is a special case because the branch of production should have a diff
 
 Note: The extra steps for production are required for security and confirm that only the changes on the right release branch are used for the final deployment.
 
-**Emergency semi manual deployment when the PAT is expired.**
+The configuration should look as :
+<img width="1919" height="auto" alt="image" src="https://github.com/user-attachments/assets/c79a6783-3824-4c5b-b250-b6a24cc49bdd" />
+
+## **Deployment for Production**
+
+Similar to develop navigate to the Github action on the ERAS Project repository, but follow this order of configuration.
+1. Set the branch on main (wait some seconds to have the updated list of devices).
+2. Set the environment staging and click on "Run workflow".
+The configuration should look as:
+<img width="1885" height="auto" alt="image" src="https://github.com/user-attachments/assets/91163478-1031-4f9d-bf74-1047b2bf1cb8" />
+
+## **Emergency semi manual deployment when the PAT is expired.**
 
 Recommended only for Develop environments
 
