@@ -1,6 +1,5 @@
-Pre-running recomendation
-
-Log using ssh to the runner machine, 10.24.80.173, perform a (docker system prune) to free hard drive space, and stop the running containers of BE and FE of this machine to free resources and reduce the possible errors of deployment.
+> [!TIP]
+> ${\color{green}Pre-running \space recommendation}$ Log using ssh to the runner machine, 10.24.80.173, perform a (docker system prune) to free hard drive space, and stop the running containers of BE and FE of this machine to free resources and reduce the possible errors of deployment.
 
 ## **Deployment for develop**
 On the ERAS Repository, navigate to actions and select "Deploy process on runner"
@@ -13,7 +12,7 @@ and press Run Workflow
 
 ## **Deployment for staging**
 
-Now, Staging has a special case because the branch of production should have a different name following the release plan. 
+Now, ${\color{red}staging}$ has a special case because the branch of production should have a different name following the release plan. 
 
 **IMPORTANT:** 
 
@@ -22,7 +21,7 @@ Due to this line in the file: `stage_deploy_runner.yml`, which expects a variabl
 
 The created branch should have the same name to the branch in ERAS-FE for Front end and ERAS-BE Back end.
 
-1.- Set the permission for the new branch of staging on the staging environment:
+1.- Set the permission for the new branch of ${\color{red}staging}$ on the ${\color{red}staging}$ environment:
 
 * Navigate to Settings/Secrets and variables/Actions
 
@@ -30,19 +29,25 @@ The created branch should have the same name to the branch in ERAS-FE for Front 
 
 * Click on the button Manage environment secrets
 
-<img width="1419" height="416" alt="image" src="https://github.com/user-attachments/assets/975b0148-1bb0-4208-87fc-baca9cb0008c" />
+<img width="700" height="auto" alt="image" src="https://github.com/user-attachments/assets/e7766e65-a0ac-4fa9-b933-b2f086f8796c" />
+
 
 * Click on ${\color{red}staging}$
 
+<img width="700" height="auto" alt="image" src="https://github.com/user-attachments/assets/b388c8f2-e082-4c45-98e1-6bd7f07b9b4b" />
+
 * Set the new branch for release in the list of allowed branchs
-<img width="838" height="auto" alt="image" src="https://github.com/user-attachments/assets/1d006a0d-97a7-45e7-bc60-bda83b406158" />
+
+<img width="700" height="auto" alt="image" src="https://github.com/user-attachments/assets/975b0148-1bb0-4208-87fc-baca9cb0008c" />
 
 2.- Set the name of the branch as a variable
 
 * Navigate again to Settings/Secrets and variables/Actions and press the variables tab
+
 <img width="808" height="auto" alt="image" src="https://github.com/user-attachments/assets/f4cdbcad-adab-48c4-abf7-834d98529f36" />
 
 * and search the repository variables
+
 <img width="861" height="auto" alt="image" src="https://github.com/user-attachments/assets/c0493c2a-bbb9-4df2-bea3-63983cd7593c" />
 
 * Update the ERAS_RELEASE_BRANCH with the new branch for release
@@ -55,12 +60,13 @@ The created branch should have the same name to the branch in ERAS-FE for Front 
 
 Note: The extra steps for production are required for security and confirm that only the changes on the right release branch are used for the final deployment.
 
-The configuration should look as :
+The configuration should look as:
+
 <img width="1919" height="auto" alt="image" src="https://github.com/user-attachments/assets/c79a6783-3824-4c5b-b250-b6a24cc49bdd" />
 
 ## **Deployment for Production**
 
-Similar to develop navigate to the Github action on the ERAS Project repository, but follow this order of configuration.
+Similar to develop navigate to the Github action on the ERAS Project repository but follow this order of configuration.
 1. Set the branch on main (wait some seconds to have the updated list of devices).
 2. Set the environment staging and click on "Run workflow".
 The configuration should look as:
