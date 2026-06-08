@@ -1,8 +1,9 @@
 ## Table of Contents
 
 - [Purpose](#Purpose)
-- [Database Configuration](##Database Configuration)
-- [Generate a new Key](## Generate a new Key)
+- [Database Configuration](#Database-Configuration)
+- [Generate a new Key](#Generate-a-new-Key)
+
 # Purpose
 Explain how QE work is done day-to-day
 
@@ -15,7 +16,7 @@ Standardize QE responsibilities during deployment of changes to Development envi
 2. Have Installed DBeaver
 
 
-## Database Configuration
+# Database Configuration
 Process to configure the Database locally for development environment:
 
 1. Have installed DBeaver 26.0.1 and open it
@@ -78,7 +79,7 @@ Select the environment: develop
 If deployment failed, inform to Technical Lead
 
 
-## Generate a new Key 
+# Generate a new Key 
 
 1. Navigate ERAS main repository
 https://github.com/JU-DEV-Bootcamps/ERAS
