@@ -1,3 +1,8 @@
+## Table of Contents
+
+- [Purpose](#Purpose)
+- [Database Configuration](##Database Configuration)
+- [Generate a new Key](## Generate a new Key)
 # Purpose
 Explain how QE work is done day-to-day
 
@@ -73,7 +78,7 @@ Select the environment: develop
 If deployment failed, inform to Technical Lead
 
 
-## Process to generate a new Key to be approved
+## Generate a new Key 
 
 1. Navigate ERAS main repository
 https://github.com/JU-DEV-Bootcamps/ERAS
