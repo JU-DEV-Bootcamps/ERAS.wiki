@@ -2,12 +2,20 @@
 ## Complete Feature & Baseline Analysis
 
 **Project**: Early Risk Assistance Solution (ERAS)  
-**Date**: April 17, 2026  
+**Date**: April 17, 2026 · **Last updated**: June 30, 2026 (Evaluation Import refactor)  
 **Review Scope**: Full-Stack Implementation Analysis
+
+> **Update — Evaluation Import (Cosmic Latte) refactor (Fases 0–5).** The synchronous, blocking
+> import flow was rearchitected into an **asynchronous, per-student background pipeline** with
+> **extraction + confirmation phases**, progress polling, and selective retry. See the dedicated
+> technical reference **[IMPORT_EVALUATIONS_REFACTOR.md](IMPORT_EVALUATIONS_REFACTOR.md)**.
+> Sections touched below: [Recent Changes](#0-recent-changes--evaluation-import-refactor),
+> Core Entities, Backend Feature 16, Frontend Import module, Data Flow §5, Infrastructure.
 
 ---
 
 ## TABLE OF CONTENTS
+0. [Recent Changes — Evaluation Import Refactor](#0-recent-changes--evaluation-import-refactor)
 1. [Project Overview](#project-overview)
 2. [Architecture Baselines](#architecture-baselines)
 3. [Core Entities & Domain Model](#core-entities--domain-model)
@@ -16,6 +24,37 @@
 6. [Infrastructure & DevOps](#infrastructure--devops)
 7. [Data Flow & Integration Points](#data-flow--integration-points)
 8. [Feature Matrix & Status](#feature-matrix--status)
+
+---
+
+## 0. RECENT CHANGES — EVALUATION IMPORT REFACTOR
+
+The **evaluation import from Cosmic Latte** was rebuilt end-to-end. Full technical reference:
+**[IMPORT_EVALUATIONS_REFACTOR.md](IMPORT_EVALUATIONS_REFACTOR.md)**.
+
+| Before | After |
+|--------|-------|
+| `GET polls` extracted **all** answers synchronously (~11 s, ~2.3 MB); UI blocked | Extraction runs in a **background job** with **live progress** (polling) |
+| "Save" **re-sent** the whole payload (caused `413`) | "Confirm" sends **only selected item IDs**; server persists from already-extracted data |
+| One **all-or-nothing** transaction → orphaned data on failure | **One transaction per student** → isolated, **retryable** failures |
+| Full table scans, triple `O(n³)` loop, `SaveChanges` per item | Filtered queries, `O(n)` lookups, **set-based** updates (`ExecuteUpdateAsync`) |
+| 533-line orchestrator with mutable state | Orchestrator split into collaborators + explicit `ImportContext` |
+
+**New building blocks (backend):** `ImportJob` / `ImportJobItem` entities (state machine), an
+in-process queue (`Channel<int>`) + `ImportQueueBackgroundService`, `ImportJobService`
+(extract / confirm / status / items / retry), `IUnitOfWork` (ambient transaction), the split
+importers (`PollStructureImporter` / `StudentImporter` / `PollInstanceImporter`), and
+`CosmicLatteAPIService.ExtractRespondentsAsync` (incremental, bounded-parallel).
+
+**New building blocks (frontend):** unified `ImportStatusComponent` (phases: Extracting → Ready →
+Importing) with `mat-progress-bar`, selection + confirm, retry; `import-job.model.ts`;
+`CosmicLatteService.startExtraction/confirmImport/getImportStatus/getImportItems/retryImportItems`.
+
+**Job lifecycle:** `Extracting → Ready → Importing → Completed | PartiallyCompleted | Failed`.
+**Item lifecycle:** `Extracting → Extracted → (Skipped | Queued) → Running → Completed | Failed`.
+
+**Migrations added (hand-written to avoid pre-existing `poll_instances` drift):**
+`AddAnswersHashToPollInstance`, `AddImportJobs`, `AddImportJobItems`, `AddExtractionFields`.
 
 ---
 
@@ -63,37 +102,23 @@ ERAS is a web-based risk assessment and early intervention system designed for J
 
 ### Backend Architecture (Onion/Clean Architecture)
 
+```mermaid
+flowchart TD
+    API["Eras.Api — Presentation<br/>Controllers · Filters · Middleware · Program.cs"]
+    APP["Eras.Application<br/>Features (CQRS) · DTOs · Mappers · Services · Contracts"]
+    DOM["Eras.Domain<br/>Entities · Common · Constants"]
+    INF["Eras.Infrastructure<br/>Persistence (EF/PostgreSQL) · External · Cryptography"]
+    ERR["Eras.Error — cross-cutting<br/>Business · Critical exceptions"]
+
+    API --> APP
+    APP --> DOM
+    INF --> APP
+    INF --> DOM
+    API -.-> ERR
+    APP -.-> ERR
+    INF -.-> ERR
 ```
-Eras.Api (Presentation Layer)
-  ├── Controllers
-  ├── Filters
-  ├── Middleware
-  └── Program.cs (Setup & Bootstrap)
-
-Eras.Application (Application Layer)
-  ├── Features (CQRS Handlers)
-  ├── DTOs (Data Transfer Objects)
-  ├── Mappers (DTO ↔ Entity Mapping)
-  ├── Services (Business Logic)
-  └── Contracts (Interfaces)
-
-Eras.Domain (Domain Layer)
-  ├── Entities (Core Business Objects)
-  ├── Common (Base Classes)
-  └── Constants (Domain Constants)
-
-Eras.Infrastructure (Infrastructure Layer)
-  ├── Persistence
-  │   └── PostgreSQL (EF Core DbContext)
-  ├── Cryptography
-  ├── External (3rd Party Integrations)
-  └── Services
-
-Eras.Error (Cross-cutting Concern)
-  ├── Exception Hierarchy
-  ├── Business Exceptions
-  └── Critical Exceptions
-```
+> Dependencias apuntan hacia el dominio (Onion). Línea punteada = uso transversal de `Eras.Error`.
 
 ### Communication Pattern: CQRS via MediatR
 - **Commands**: State-changing operations (Create, Update, Delete)
@@ -103,30 +128,20 @@ Eras.Error (Cross-cutting Concern)
 
 ### Frontend Structure (Smart/Dumb Components)
 
-```
-app/
-├── core/
-│   ├── auth/ (Authentication & Guards)
-│   ├── models/ (Domain Models)
-│   ├── services/ (HTTP, API, Business Logic)
-│   ├── interceptors/ (HTTP Interceptors)
-│   ├── components/ (Layout, Navigation)
-│   └── utilities/ (Helpers)
-├── modules/ (Feature Modules - Menu Driven)
-│   ├── home/
-│   ├── imports/
-│   ├── lists/
-│   ├── reports/
-│   ├── risk-students/
-│   ├── settings/
-│   ├── student-monitoring/
-│   └── supports-referrals/
-├── shared/ (Reusable Components)
-│   ├── components/
-│   ├── directives/
-│   └── pipes/
-├── environments/ (Configuration)
-└── styles/ (Global Styles)
+```mermaid
+flowchart TD
+    APP["app/"]
+    CORE["core/<br/>auth · models · services · interceptors · components · utilities"]
+    MOD["modules/ (feature modules)<br/>home · imports · lists · reports<br/>risk-students · settings · student-monitoring · supports-referrals"]
+    SH["shared/<br/>components · directives · pipes"]
+    ENV["environments/"]
+    STY["styles/"]
+
+    APP --> CORE
+    APP --> MOD
+    APP --> SH
+    APP --> ENV
+    APP --> STY
 ```
 
 ### Security Baselines
@@ -169,25 +184,28 @@ app/
 | **ServiceProviders** | Service provider org | Name, ContactInfo |
 | **Configurations** | System settings | Key, Value pairs |
 | **HeatMap** (Computed) | Risk visualization | Grid-based risk data |
+| **ImportJob** *(new)* | Async evaluation-import job | EvaluationId, Status, Total/Processed/ExtractedCount, EvaluationSetName, ConfigurationId, StartDate, EndDate |
+| **ImportJobItem** *(new)* | Per-student unit of an import | ImportJobId, StudentEmail/Name/Cohort, Status, RetryCount, IsAlreadyImported, PollPayload (jsonb) |
+
+> **Also:** `PollInstance` gained a persisted, indexed `answers_hash` (dedup by SHA-256 without
+> loading all instances in memory). `ImportJob 1─N ImportJobItem`.
 
 ### Entity Relationships
 ```mermaid
----
-title:Entity Relationships
----
 erDiagram
-    COHORT ||--o{ STUDENT : contains
-    STUDENT ||--o{ STUDENT_DETAIL : has
-    STUDENT ||--o{ STUDENT_ANSWER : answers
-    STUDENT ||--o{ JU_INTERVENTION : receives
-    STUDENT ||--o{ JU_REMISSION : receives
-    POLL ||--o{ VARIABLE : assesses
-    VARIABLE ||--o{ POLL_INSTANCE : enables
-    VARIABLE ||--o{ ANSWER : records
-    COMPONENT ||--o{ VARIABLE : references
-    EVALUATION ||--o{ POLL : assesses
-    PROFESSIONAL ||--o{ JU_SERVICE : conducts
-    SERVICE_PROVIDERS ||--o{ JU_SERVICE : supports
+    Cohort ||--o{ Student : has
+    Cohort ||--o{ Poll : has
+    Student ||--o{ StudentDetail : has
+    Student ||--o{ StudentAnswer : has
+    Student ||--o{ JUIntervention : has
+    Student ||--o{ JURemission : has
+    Poll ||--o{ Variable : contains
+    Poll ||--o{ PollInstance : has
+    Component ||--o{ Variable : groups
+    Variable ||--o{ Answer : has
+    Evaluation ||--o{ Poll : links
+    Professional ||--o{ JUService : provides
+    ServiceProviders ||--o{ JUService : offers
 ```
 
 ### Key Constants & Enums
@@ -462,19 +480,33 @@ erDiagram
 
 ---
 
-### 16. **External Integration - CosmicLatte**
-**Controller**: `CosmicLatteController`
+### 16. **External Integration — Cosmic Latte (Async Evaluation Import)** 🔄 *Refactored*
+**Controller**: `CosmicLatteController` · **Reference**: [IMPORT_EVALUATIONS_REFACTOR.md](IMPORT_EVALUATIONS_REFACTOR.md)
 
-#### Integration Points:
-- API Key authentication to CosmicLatte service
-- Endpoint: `https://staging.cosmic-latte.com/api/1.0/`
-- Use Case: External risk data source/webhook integration
+The evaluation import is an **asynchronous, per-student background pipeline** with two phases
+(extraction from Cosmic Latte, then confirmed persistence). The client never blocks; it polls.
 
-#### Answer Processing:
-- Answers from CosmicLatte are processed via `CreateAnswerListCommandHandler`
-- Encrypted configuration: Key & IV for secure storage
+#### Endpoints (`/api/v1/cosmic-latte`)
+- **POST** `imports/extract` — start background extraction → `202 { importJobId, status:"Extracting" }`
+  - Body: `{ evaluationSetName, configurationId, startDate, endDate, evaluationId }`
+- **GET** `imports/{id}` — job status (`status`, `totalCount`, `processedCount`, `extractedCount`)
+- **GET** `imports/{id}/items` — per-student status (incl. `isAlreadyImported`)
+- **POST** `imports/{id}/confirm` — body `{ itemIds }`; selected → import, rest → `Skipped` → `202`
+- **POST** `imports/{id}/retry` — body `{ itemIds }`; re-queue failed items → `202`
+- **GET** `polls`, `polls/names`, `health`; **POST** `polls/{evaluationId}` — *legacy* (kept, unused by new FE)
 
-**Feature Status**: ✅ **IMPLEMENTED** (Basic integration, possibly webhook-based)
+#### Processing
+- `ImportJobService` creates the `ImportJob` and enqueues its id; `ImportQueueBackgroundService`
+  (a `BackgroundService` over `Channel<int>`) advances the job by phase.
+- **Extraction:** `CosmicLatteAPIService.ExtractRespondentsAsync` fetches respondent detail (identity +
+  answers) with **bounded parallelism** and a **serialized persistence callback**, creating
+  `ImportJobItem`s incrementally.
+- **Import:** `PollOrchestratorService.SetupImportStructureAsync` (once) + `ProcessStudentAsync`
+  (**one transaction per student** via `IUnitOfWork`), persisting student + poll instance + answers
+  from the stored payload. Duplicate detection uses the persisted `answers_hash`.
+- Encrypted Cosmic Latte config (Key & IV) resolved by `ConfigurationId`.
+
+**Feature Status**: ✅ **IMPLEMENTED** (async job, progress polling, selective confirm & retry)
 
 ---
 
@@ -537,19 +569,25 @@ erDiagram
 
 ---
 
-### 2. **Student Import Module**
+### 2. **Imports Module** (Student CSV + Evaluation Import)
 **Path**: `src/app/modules/imports/`
 
-#### Components:
-- **ImportStudentsComponent**: CSV file upload interface
-- **ImportPreviewComponent**: Preview imported data before confirmation
-- Bulk student registration with validation
+This module now hosts **two distinct import flows**:
 
-#### Functionality:
-- File upload (CSV format)
-- Data preview & validation
-- Bulk create students
-- Error handling & rollback
+#### 2a. Student CSV import (unchanged)
+- **ImportStudentsComponent** / **ImportPreviewStudentsComponent**: CSV upload, preview, bulk create.
+- CSV validation (`CsvCheckerService`), error handling & rollback.
+
+#### 2b. Evaluation import from Cosmic Latte 🔄 *Refactored — unified async view*
+- **ImportStatusComponent** (`.../import-status/`): single view for the whole lifecycle.
+  - **Extracting**: `mat-progress-bar` + live "extracted N" count as respondents appear.
+  - **Ready**: select respondents (pre-deselects already-imported/invalid) → **Import selected**.
+  - **Importing/terminal**: per-student status; **Retry selected** for failed items.
+  - Polling only during active phases (`timer + switchMap + takeWhile`); non-blocking / navigable.
+- **ImportStatusBadgeComponent**: state badge; reuses the shared **TableWithActionsComponent** grid.
+- Trigger: `EvaluationProcessListComponent.goToImport` → `startExtraction` → navigate to
+  `evaluation-process/import-status/:importJobId`.
+- **Removed (legacy)**: synchronous `import-preview` / `import-answers-preview` components + route.
 
 **Status**: ✅ **IMPLEMENTED**
 
@@ -781,15 +819,16 @@ erDiagram
 /reports/dynamic-charts                 → DynamicChartsComponent
 /cosmic-latte                           → CosmicLatteComponent
 /evaluation-process                     → EvaluationProcessListComponent
+/evaluation-process/import-status/:importJobId → ImportStatusComponent  (async evaluation import)
 /lists/students-by-poll                 → ListStudentsByPollComponent
 /risk-students                          → RiskStudentsComponent
 /student-monitoring/cohorts             → StudentMonitoringCohortsComponent
 /student-monitoring/polls               → StudentMonitoringPollsComponent
 /student-monitoring/details/:id         → StudentMonitoringDetailsComponent
 /supports-referrals                     → SupportReferralsComponent
-/imports/students                       → ImportStudentsComponent
-/imports/preview                        → ImportPreviewComponent
+/students (import)                      → Student CSV import (ImportStudentsComponent)
 ```
+> The legacy `evaluation-process/import-preview` route (synchronous answers preview) was **removed**.
 
 **Status**: ✅ **IMPLEMENTED**
 
@@ -902,12 +941,11 @@ erDiagram
 - **eras_network**: Custom bridge network connecting all services
 
 #### Service Dependencies
-```
-backend depends_on:
-  database: condition=service_healthy
-
-frontend depends_on:
-  backend: (implicit)
+```mermaid
+flowchart LR
+    DB[("database<br/>healthcheck")] -->|"service_healthy"| BE["backend"]
+    BE -->|"implicit"| FE["frontend"]
+    KC["keycloak"]
 ```
 
 #### Environment Variables
@@ -915,6 +953,19 @@ frontend depends_on:
 - Backend/Frontend ports
 - API base URLs
 - Keycloak configuration
+
+#### Local testing stack (`docker-compose.local.yml`) *(new)*
+Dedicated compose for **native Docker inside WSL** (no Docker Desktop), used to validate the import
+refactor end-to-end:
+- FE **nginx** serves the SPA and **proxies `/api`** same-origin (avoids the app's `WithOrigins("*")`
+  CORS limitation) — `nginx/nginx.local.conf` (with a raised `client_max_body_size`).
+- Backend on **host networking** so the browser and the backend share `localhost:18080` for Keycloak
+  (consistent JWT issuer). Migrations auto-apply on startup (`Database.Migrate()`).
+
+#### Background processing *(new)*
+`ImportQueueBackgroundService` (a hosted `BackgroundService`, registered alongside
+`EvaluationStatusSyncJob`) drains an in-process `Channel<int>` queue and processes import jobs by phase.
+Failures are isolated per job and never stop the host.
 
 **Status**: ✅ **IMPLEMENTED**
 
@@ -962,7 +1013,7 @@ frontend depends_on:
 - ESLint + Prettier (frontend)
 - Code formatting on commit
 
-**Status**: ✅ **IMPLEMENTED**
+**Status**: ⚠️ **PARTIALLY IMPLEMENTED** (Foundation ready, CI/CD provider not configured)
 
 ---
 
@@ -990,133 +1041,145 @@ frontend depends_on:
 
 ### 1. **Student Import Workflow**
 ```mermaid
-flowchart TD
-    User("User (Frontend)")
-    s1["CSV file upload"]
-    s2["HTTP POST /api/v1/students"]
-    s3["For each student:"]
-    s4["PostgreSQL: INSERT Student, StudentDetail"]
-    End(["Process Completed"])
-    
-    User -->|"CSV file upload"| s1
-    s1 --> s2
-    s2 -->|"Sending"| s3
-    s3 --> s4
-    s4 -->|"Response: HTTP 200 status 'successful' message 'count students'"| End
+sequenceDiagram
+    participant U as Usuario
+    participant FE as ImportStudentsComponent
+    participant API as StudentsController
+    participant H as CreateStudentsCommandHandler
+    participant DB as PostgreSQL
+    U->>FE: sube CSV
+    FE->>API: POST /api/v1/students
+    API->>H: StudentImportDto[]
+    loop por estudiante
+        H->>DB: INSERT Student + StudentDetail
+    end
+    API-->>FE: 200 (status, count)
 ```
 
 ---
 
 ### 2. **Poll Assessment Workflow**
 ```mermaid
-flowchart TD
-    A["User (Frontend: Student Monitoring → Polls)"]
-    A --> B["[StudentMonitoringPollsComponent]"]
-    B --> C["GET /api/v1/polls?studentId={id}"]
-    C --> D["[Backend]"]
-    D --> E["[GetPollsByStudentQuery]"]
-    E --> F["Query: Polls with active PollInstances for student's cohort"]
-    F --> G["HTTP 200: Poll[], PollInstance[], Variables[]"]
-    G --> H["Display poll form with questions (Variables)"]
-    H --> I["User submits answers"]
-    I --> J["[Multiple OPTIONS]"]
-    J --> K["A) POST to local API → Backend saves answers"]
-    J --> L["B) POST to CosmicLatte → Backend receives webhook + saves"]
+sequenceDiagram
+    participant U as Usuario
+    participant FE as StudentMonitoringPollsComponent
+    participant API as PollsController
+    participant Q as GetPollsByStudentQuery
+    participant DB as PostgreSQL
+    U->>FE: abre polls del estudiante
+    FE->>API: GET /api/v1/polls?studentId=id
+    API->>Q: query
+    Q->>DB: polls + PollInstances activas (cohorte)
+    API-->>FE: Poll[] · PollInstance[] · Variable[]
+    FE->>U: muestra formulario (Variables)
+    U->>FE: envía respuestas
+    Note over FE,API: A) POST API local guarda answers · B) origen Cosmic Latte (ver §5)
 ```
 
 ---
 
 ### 3. **Risk Calculation Pipeline**
 ```mermaid
-flowchart TD
-    System["Scheduled or On-Demand"]
-    System --> Query["GetCohortStudentsRiskByPoll"]
-    Query -->|s1| s2["Execute: vErasCalculationByPoll (SQL View)"]
-    s2 --> Aggregates
-    Aggregates --> AnswerValues["Answer values by Variable"]
-    Aggregates --> VariableValues["Variable values by Component"]
-    Aggregates --> CompAverages["Component averages by Student"]
-    AnswerValues --> HTTP200["HTTP 200: StudentId, RiskScore, ComponentScores[]"]
-    HTTP200 --> Frontend["Frontend ranks students, displays heatmap"]
+sequenceDiagram
+    participant FE as Frontend
+    participant API as Backend · Query Handler
+    participant V as vErasCalculationByPoll · SQL view
+    participant DB as PostgreSQL
+    FE->>API: GetCohortStudentsRiskByPoll
+    API->>V: consulta vista
+    V->>DB: agrega Answer→Variable→Component→Student
+    API-->>FE: [StudentId, RiskScore, ComponentScores]
+    FE->>FE: ranking + heatmap
 ```
 
 ---
 
 ### 4. **Intervention Recording Flow**
 ```mermaid
----
-config:
-  layout: elk
----
-flowchart TD
-    U["User (Frontend: Risk Students → Refer)"]:::teal --> RD["ReferralDialogComponent"]:::indigo
-    RD -->|"POST /api/v1/ju-interventions<br>Body: { StudentId, InterventionType, ServiceId, ProfessionalId }"| Backend["Backend"]:::green
-    Backend --> H["CreateInterventionCommandHandler"]:::violet
-    H --> V["Validation<br>- Student exists<br>- Service exists<br>- Professional exists"]:::yellow
-    V --> Entity["Create JUIntervention entity"]:::orange
-    Entity --> DB["EF Core → PostgreSQL<br>INSERT JUIntervention"]:::cyan
-    DB --> Resp["HTTP 200<br>{ status: 'successful', JUIntervention: {...} }"]:::fuchsia
-
-    classDef teal stroke:#2dd4bf,fill:#f0fdfa;
-    classDef indigo stroke:#818cf8,fill:#eef2ff;
-    classDef green stroke:#4ade80,fill:#f0fdf4;
-    classDef violet stroke:#a78bfa,fill:#f5f3ff;
-    classDef yellow stroke:#facc15,fill:#fefce8;
-    classDef orange stroke:#fb923c,fill:#fff7ed;
-    classDef cyan stroke:#22d3ee,fill:#ecfeff;
-    classDef fuchsia stroke:#e879f9,fill:#fdf4ff;
+sequenceDiagram
+    participant U as Usuario
+    participant FE as ReferralDialogComponent
+    participant API as JUInterventionsController
+    participant H as CreateInterventionCommandHandler
+    participant DB as PostgreSQL
+    U->>FE: Risk Students → Refer
+    FE->>API: POST /api/v1/ju-interventions (StudentId, Type, ServiceId, ProfessionalId)
+    API->>H: command
+    H->>H: valida Student · Service · Professional
+    H->>DB: INSERT JUIntervention
+    API-->>FE: 200 (status, JUIntervention)
 ```
 
 ---
 
-### 5. **CosmicLatte Integration**
+### 5. **Cosmic Latte Evaluation Import (async, two-phase)** 🔄 *Refactored*
 ```mermaid
-flowchart TD
-    External_System_1["External System (CosmicLatte)"]
-    Webhook_Post["Webhook POST to Backend"]
-    Body["Body: student_answers with s1"]
-    Condition1[Backend]
-    s3[CosmicLatteController]
-    Validate_API["Validate API key from config"]
-    s4[CreateAnswerListCommandHandler]
-    Transform_DTO["Transform DTO to Answer entities"]
-    EFCore["EF Core to PostgreSQL via INSERT Answers"]
-    Response["HTTP 200 status successful"]
-    
-    External_System_1 --> Webhook_Post
-    Webhook_Post --> Body
-    Body --> Condition1
-    Condition1 --> s3
-    s3 --> Validate_API
-    Validate_API --> s4
-    s4 --> Transform_DTO
-    Transform_DTO --> EFCore
-    EFCore --> Response
+sequenceDiagram
+    autonumber
+    participant U as Usuario
+    participant FE as Import Status View
+    participant API as CosmicLatteController
+    participant SVC as ImportJobService
+    participant W as Worker
+    participant CL as CosmicLatteAPIService
+    participant ORC as PollOrchestrator
+    participant DB as PostgreSQL
+
+    U->>FE: Evaluation Process → import
+    FE->>API: POST imports/extract
+    API->>SVC: StartExtractionAsync
+    SVC->>DB: ImportJob(status=Extracting) + enqueue
+    API-->>FE: 202 (importJobId)
+
+    Note over W,CL: Fase 1 — Extracción
+    W->>CL: ExtractRespondentsAsync (paralelo acotado)
+    loop por respondiente
+        CL-->>W: onExtracted (payload, alreadyImported)
+        W->>DB: ImportJobItem(Extracted) + extractedCount++
+    end
+    W->>DB: job → Ready
+
+    loop polling
+        FE->>API: GET imports/:id (+items)
+        API-->>FE: progreso + lista
+    end
+
+    U->>FE: selecciona → Import selected
+    FE->>API: POST imports/:id/confirm (itemIds)
+    SVC->>DB: seleccionados=Queued · resto=Skipped · job=Importing
+
+    Note over W,ORC: Fase 2 — Importación
+    W->>ORC: SetupImportStructureAsync (1 tx)
+    loop por item Queued
+        W->>ORC: ProcessStudentAsync (1 tx/estudiante)
+        ORC->>DB: student + poll instance + answers
+        W->>DB: item → Completed | Failed
+    end
+    W->>DB: job → Completed | PartiallyCompleted
 ```
+*El confirm NO reenvía el payload — el servidor persiste desde los items ya extraídos.*
 
 ---
 
 ### 6. **Authentication Flow**
 ```mermaid
-flowchart TD
-    User["User"]:::teal --> Frontend["Frontend"]:::indigo
-    Frontend -->|"Redirect to Keycloak login (port 18080)"| Keycloak["Keycloak"]:::violet
-    Keycloak -->|"User enters credentials"| Validate["Validate credentials"]:::violet
-    Validate -->|"JWT token"| JWT["JWT Token"]:::orange
-    JWT -->|"Frontend stores token (HttpOnly cookie or localStorage)"| FrontendStore["Frontend (Token Stored)"]:::indigo
-    FrontendStore -->|"Subsequent requests include<br>Authorization: Bearer {jwt_token}"| Backend["Backend"]:::green
-    Backend --> Middleware["Keycloak Middleware<br>Validate Token Signature"]:::fuchsia
-    Middleware -->|Valid| Controller["Controller"]:::cyan
-    Middleware -->|Invalid| Unauthorized["401 Unauthorized"]:::red
-
-    classDef indigo stroke:#818cf8,fill:#eef2ff;
-    classDef teal stroke:#2dd4bf,fill:#f0fdfa;
-    classDef violet stroke:#a78bfa,fill:#f5f3ff;
-    classDef orange stroke:#fb923c,fill:#fff7ed;
-    classDef fuchsia stroke:#e879f9,fill:#fdf4ff;
-    classDef green stroke:#4ade80,fill:#f0fdf4;
-    classDef cyan stroke:#22d3ee,fill:#ecfeff;
-    classDef red stroke:#f87171,fill:#fef2f2;
+sequenceDiagram
+    participant U as Usuario
+    participant FE as Frontend
+    participant KC as Keycloak 18080
+    participant API as Backend
+    U->>FE: accede
+    FE->>KC: redirige a login
+    U->>KC: credenciales
+    KC-->>FE: JWT token
+    FE->>FE: almacena token
+    FE->>API: request + Authorization Bearer token
+    API->>KC: valida firma / JWKS
+    alt token válido
+        API-->>FE: 200 (procede al controller)
+    else inválido
+        API-->>FE: 401 Unauthorized
+    end
 ```
 
 ---
@@ -1147,6 +1210,11 @@ flowchart TD
 | | Poll Analytics | ReportsController | ✅ | High |
 | | Dynamic Reports | ReportsController | ✅ | High |
 | | PDF Export | Frontend | ✅ | Medium |
+| **Evaluation Import** 🔄 | Async extraction (progress) | CosmicLatteController · Worker | ✅ | Critical |
+| | Confirm by IDs (no re-send) | ImportJobService | ✅ | Critical |
+| | Per-student retry | ImportJobItem · Worker | ✅ | High |
+| | Unified progress UI | ImportStatusComponent | ✅ | High |
+| | Duplicate detection (hash) | PollInstance.answers_hash | ✅ | High |
 | **Frontend UI** | Home Page | HomeComponent | ✅ | High |
 | | Student Monitoring | StudentMonitoringModule | ✅ | Critical |
 | | Risk Students List | RiskStudentsComponent | ✅ | High |
@@ -1238,7 +1306,15 @@ flowchart TD
 6. ✅ **Modern Frontend**: Angular 19 with Material Design
 7. ✅ **Containerized**: Full Docker support for local & production
 
-### Areas for Enhancement
+### Addressed by the Import refactor (Jun 2026)
+- ✅ **Transactional integrity**: per-student transactions via `IUnitOfWork` (no more orphaned data).
+- ✅ **Performance**: removed full table scans, `O(n³)` loop and per-item `SaveChanges`; set-based updates.
+- ✅ **Long-running work off the request**: background worker + queue + progress polling (no timeouts/blocking).
+- ✅ **Resilience**: failures isolated per student and **retryable**; worker never stops the host.
+- ⚠️ *Follow-up*: automated tests for the async import phases (validated E2E manually so far); a
+  dedicated migration for the pre-existing `poll_instances` `EvaluationId` drift.
+
+### Areas for Enhancement (general)
 1. ⚠️ **Comprehensive Testing**: Test frameworks in place but sample tests incomplete
 2. ⚠️ **API Documentation**: Swagger configured but DTOs/endpoints need API docs
 3. ⚠️ **Frontend E2E Testing**: No evidence of Cypress/Playwright setup
@@ -1277,11 +1353,16 @@ flowchart TD
 
 ### Infrastructure
 - **docker-compose.yml**: Service orchestration
+- **docker-compose.local.yml** *(new)*: Local testing stack for native Docker in WSL (host-net backend, `/api` proxy)
 - **Dockerfile** (Backend): API container definition
 - **dockerfile** (Frontend): Web server container definition
-- **nginx/nginx.conf**: Reverse proxy configuration
+- **nginx/nginx.conf**: Reverse proxy configuration · **nginx/nginx.local.conf** *(new)*: same-origin `/api` proxy
 - **Keycloak/realm-export.json**: Authentication realm configuration
 - **deploy/**: Deployment scripts and production configurations
+
+### Documentation
+- **IMPLEMENTATION_REVIEW.md**: This baseline & feature analysis
+- **IMPORT_EVALUATIONS_REFACTOR.md** *(new)*: Technical reference for the evaluation-import refactor (with diagrams)
 
 ---
 
