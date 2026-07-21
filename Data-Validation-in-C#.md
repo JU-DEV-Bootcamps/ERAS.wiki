@@ -26,7 +26,11 @@ For example, the `AssessementValidator` class defines a set of rules for validat
 
 ## Data Validation in ERAS Backend
 
-Following the principles of keeping the separation of concerns, enhancing maintainability, testing, and having a better performance, `FluentValidation` is the best alternative for a clean and reliable validation.
+The current context of ERAS backend follows a mixed approach where most of the validations are done using Data Annotations. For more complex validations, especially related to `Assessments` and `Interventions`, `FluentValidation` is used to keep validations clean, readable and maintainable.
+
+Although a migration from Data Annotations to FluentValidation would fit better the principles of separation of concerns and testability, the current mixed approach is suitable for the ERAS entities context. Adding `FluentValidation` to all the entities entails rewriting working code, losing OpenAPI/Swagger reflection, and introducing more complexity into the application without a tangible improvement.
+
+As a recommendation, new DTOs and purpose-oriented DTOs (like CreateEntityDTO and UpdateEntityDTO) **must** implement `FluentValidation` as well as complex new use cases in the application. But, unless Data Annotations are actively becoming an obstacle in the development process, no migration should be made.
 
 ## References
 - [Data Annotations in .NET](https://www.c-sharpcorner.com/article/data-annotations-in-net/)
