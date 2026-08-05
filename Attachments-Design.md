@@ -22,9 +22,9 @@ The initial implementation for attachments it's implemented inside the *Interven
 
 The implementation proposal is based on three Stages (One EPIC for each Stage).
 
-- Stage 1: Generalize Attachments Storage
-- Stage 2: Cloud Object Storage Migration
-- Stage 3 Storage Performance Optimization
+- [Stage 1: Generalize Attachments Storage](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Attachments:-EPIC-1-%E2%80%94-Generalize-Attachment-Storage)
+- [Stage 2: Cloud Object Storage Migration](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Attachments:-EPIC-2-%E2%80%94-Cloud-Object-Storage-Migration)
+- [Stage 3 Storage Performance Optimization](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Attachments:-EPIC-3-%E2%80%94-Performance-Optimization)
 
 ```mermaid
 mindmap
