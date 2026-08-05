@@ -1,6 +1,6 @@
 # Attachment File Storage Proposal — Backlog 
 
-The initial implementation for attachments it's implemented inside the *Interventions* feature. This feature allows to include attachment files related to the `Intervention` entity. Although the implementation fulfills its purpose, it has some limitations:
+The initial implementation for attachments is currently implemented inside the *Interventions* feature. This feature allows to include attachment files related to the `Intervention` entity. Although the implementation fulfills its purpose, it has some limitations:
 
 - Limited attachment metadata like uploaded date, original filename.
 - It cannot be re-used by other entities
