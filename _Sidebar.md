@@ -75,3 +75,14 @@
   * [Resources & Tools](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Resources-&-Tools)
   * [QE Processes](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/QE-Processes)
 </details>
+
+<details>
+<summary><h2>Automation Tools<h2></summary>  
+
+  * [1. Security, NDA Compliance & Prerequisites](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/QE-Onboarding-%E2%80%93-Home)
+  * [2. Initial Project Setup](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/Resources-&-Tools)
+  * [3. One-Time Login Setup (Generating the auth.json file)](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/QE-Processes)
+  * [4. Permanent Profile Configuration](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/QE-Processes)
+  * [5. Recording New Test Scenarios Autonomously (Saving Your Work)](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/QE-Processes)
+  * [6. Running and Renaming Saved Tests Visually](https://github.com/JU-DEV-Bootcamps/ERAS/wiki/QE-Processes)
+</details>
