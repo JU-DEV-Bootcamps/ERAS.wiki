@@ -117,7 +117,6 @@ The agent creates the change and asks its questions, then **stops for your appro
 - Never commit or push unless asked. Never read, print or commit secrets (`.env`, `deploy/.env.prod`, `environment.development.ts`, encryption keys in `appsettings*.json`).
 - Do the smallest thing that satisfies the spec. Out-of-scope findings go in the change's `design.md` under *Follow-ups*.
 - Broad searches across both submodules can be delegated to an Explore subagent, which returns conclusions instead of file dumps.
-- Before reporting work as done, run the [quality gates](#quality-gates) and report real results, including failures.
 
 Also required: every task in `tasks.md` is checked, the traceability table is complete with exactly one tagged
 test per AC per affected side (the check script is in [AGENTS.md §5.4](AGENTS.md)), and the CI coverage gates
